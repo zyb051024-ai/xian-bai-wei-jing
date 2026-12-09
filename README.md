@@ -2,15 +2,16 @@
 
 输入桌面角落或床边净空，试摆收纳物件，检查尺寸和开门冲突，再生成改造清单。
 
-[在线原型 · Netlify](https://xian-bai-wei-jing.netlify.app/) · [GitHub Pages](https://zyb051024-ai.github.io/xian-bai-wei-jing/) · [A3 展板](https://xian-bai-wei-jing.netlify.app/?board=all)
+[新版原型 · Netlify](https://xian-bai-wei-jing.netlify.app/prototype/) · [新版原型 · GitHub Pages](https://zyb051024-ai.github.io/xian-bai-wei-jing/prototype/) · [V4 在线版](https://xian-bai-wei-jing.netlify.app/) · [V4 A3 展板](https://xian-bai-wei-jing.netlify.app/?board=all)
 
 ## 仓库内容
 
-- [index.html](index.html) 是两处托管共用的网页发布版，可以直接用浏览器打开。
-- [原型V4](原型V4/) 包含可编辑的 HTML、CSS、JavaScript、目录数据、构建脚本、Logo 和场景素材。最新流程的改动在 [实测优化](原型V4/实测优化/)。
+- [prototype/index.html](prototype/index.html) 是 2026 年 12 月 9 日版的可编辑源码，包含样式、脚本和内嵌素材，直接打开即可体验。
+- [index.html](index.html) 是 V4 网页发布版，可以直接用浏览器打开。
+- [原型V4](原型V4/) 包含 V4 的可编辑 HTML、CSS、JavaScript、目录数据、构建脚本、Logo 和场景素材。V4 的实测流程见[实测优化](原型V4/实测优化/)。
 - [miniprogram](miniprogram/) 包含微信小程序工程和布局算法。用微信开发者工具导入仓库根目录。现有配置为测试 AppID，真机功能需要在有对应 AppID 的环境验证。
 
-## 重新构建网页
+## 重新构建 V4 网页
 
 在仓库根目录用 Node.js 22 或更新版本运行：
 
