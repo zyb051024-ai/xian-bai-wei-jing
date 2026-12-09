@@ -1,0 +1,302 @@
+<template name="floor">
+  <view class="floor compare-floor" style="width:{{mapWidth}}rpx;height:{{mapHeight}}rpx" aria-label="按比例俯视图">
+    <view wx:for="{{drawing}}" wx:key="id" wx:if="{{!item.hidden}}" class="footprint {{item.kind}}" style="{{item.css}}">{{item.name}}</view>
+    <view wx:for="{{openings}}" wx:key="id" class="opening {{item.conflict ? 'opening-conflict' : ''}}" style="{{item.css}}">{{item.label}}</view>
+  </view>
+</template>
+<template name="capacity">
+  <view class="capacity-line">可收纳约 {{result.capacity.books}} 本书 · {{result.capacity.clothes}} 件折叠衣物</view>
+  <view class="muted" wx:for="{{result.capacity.assumptions}}" wx:key="*this">{{item}}</view>
+</template>
+<template name="opening-controls">
+  <view class="section-title">床边活动范围</view>
+  <view class="pills">
+    <button class="{{form.openingType === 'door' ? 'on' : ''}}" data-key="openingType" data-value="door" bindtap="setOption">平开门</button>
+    <button class="{{form.openingType === 'drawer' ? 'on' : ''}}" data-key="openingType" data-value="drawer" bindtap="setOption">抽屉</button>
+    <button class="{{form.openingType === 'open' ? 'on' : ''}}" data-key="openingType" data-value="open" bindtap="setOption">开放式</button>
+  </view>
+</template>
+<scroll-view class="studio-scroll" scroll-y="true" scroll-into-view="studio-top-{{step}}">
+<view id="studio-top-{{step}}"></view>
+<view class="shell {{step === 0 ? 'home-shell' : step === 5 ? 'preview-shell' : ''}}">
+  <block wx:if="{{step === 0}}">
+    <view class="masthead">
+      <image class="home-photo" src="/assets/desk-example.jpg" mode="aspectFill" aria-label="靠窗书桌示例"/>
+      <view class="scene-copy">
+        <view class="scene-title">示例桌面</view>
+        <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+        <view class="scene-size">验收案例 · 桌角 32 × 24 × 35 cm</view>
+      </view>
+    </view>
+    <button wx:if="{{resumeStep !== null}}" class="primary" bindtap="resume">继续当前改造</button>
+    <button class="{{resumeStep === null ? 'primary' : 'secondary'}}" data-zone="desk" bindtap="start">
+      {{resumeStep === null ? '开始桌面改造' : '新建桌面改造'}}
+    </button>
+    <button class="home-example" data-zone="desk" data-case-id="corner" bindtap="start">案例一 · 桌角三轴余量</button>
+    <button class="home-example" data-zone="desk" data-case-id="low" bindtap="start">案例二 · 净高 30 cm</button>
+    <button class="zone" data-zone="bed" bindtap="start">
+      <view><view class="zone-title">改造床边</view><view class="muted">收纳柜、取物空间和过道</view></view><text class="arrow">›</text>
+    </button>
+    <button class="text-btn" data-zone="bed" data-case-id="door" bindtap="start">案例三 · 柜门与过道</button>
+  </block>
+
+  <block wx:elif="{{step === 8}}">
+    <view class="title library-title">我的清单</view>
+    <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+    <view class="description">查看这台设备上保存的改造方案。</view>
+    <view wx:if="{{projects.length}}" class="mine-list">
+      <view class="mine-card" wx:for="{{projects}}" wx:key="id">
+        <button class="zone mine-entry" data-id="{{item.id}}" bindtap="openSaved">
+          <view><view class="mine-card-title">{{item.title}}</view><view class="mine-card-detail">{{item.style}} · {{item.form.width}} × {{item.form.depth}} cm</view></view>
+          <text class="arrow" aria-hidden="true">›</text>
+        </button>
+        <button class="manage-list" data-id="{{item.id}}" bindtap="manageSaved" aria-label="管理 {{item.title}}">管理清单</button>
+      </view>
+    </view>
+    <view wx:else class="mine-empty">
+      <view class="mine-card-title">还没有保存的清单</view>
+      <view class="mine-copy">完成一次改造并保存后，就能在这里重新打开。</view>
+      <button class="primary" data-step="0" bindtap="switchTab">去首页开始改造</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="topline">
+      <button class="back" bindtap="back" disabled="{{saving}}" aria-label="{{step === 7 && savedView ? '返回我的清单' : '返回上一页'}}">‹ 返回</button>
+      <text>{{zoneName[form.zone]}} · {{step}} / 7</text>
+    </view>
+    <view class="progress" aria-hidden="true">
+      <block wx:for="{{steps}}" wx:key="*this">
+        <view wx:if="{{index > 0}}" class="segment {{index <= step ? 'active' : ''}}"></view>
+      </block>
+    </view>
+
+    <block wx:if="{{step === 1}}">
+      <view class="title">空间照片（可选）</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="description">在原图上拖出要改造的区域，随后填写这块区域的实测尺寸。</view>
+      <view wx:if="{{form.photo}}" id="space-photo" class="annotation" bindtouchstart="beginRegion" catchtouchmove="updateRegion" bindtouchend="endRegion" bindtouchcancel="cancelRegion">
+        <image mode="widthFix" src="{{form.photo}}" aria-label="可拖动框选的空间照片"/>
+        <view class="region" wx:if="{{regionCss}}" style="{{regionCss}}"></view>
+      </view>
+      <view class="pills">
+        <button data-key="photo" bindtap="photo">{{form.photo ? '更换空间照片' : '拍摄或选择空间照片'}}</button>
+        <button wx:if="{{form.region}}" bindtap="clearRegion">清除选区</button>
+      </view>
+      <button class="text-btn" data-key="reference" bindtap="photo">{{form.reference ? '更换参考图' : '添加风格参考图'}}</button>
+      <block wx:if="{{form.reference}}">
+        <view class="muted">选择元素，再点照片标记位置。</view>
+        <view class="pills"><button wx:for="{{references}}" wx:key="*this" class="{{activeTag === item ? 'on' : ''}}" data-tag="{{item}}" bindtap="selectTag">{{item}}</button></view>
+        <view id="reference-photo" class="annotation" bindtouchend="markReference">
+          <image mode="widthFix" src="{{form.reference}}" aria-label="点击标记参考元素"/>
+          <view wx:for="{{form.marks}}" wx:key="label" class="pin" style="{{item.css}}">{{item.label}}</view>
+        </view>
+        <view class="pills"><button wx:for="{{form.marks}}" wx:key="label" data-tag="{{item.label}}" bindtap="removeMark">移除{{item.label}}</button></view>
+      </block>
+      <view wx:if="{{form.sample}}" class="notice">已填入 V0.1 验收案例，可直接填写尺寸。</view>
+      <button class="primary" bindtap="next">填写尺寸</button>
+    </block>
+
+    <block wx:if="{{step === 2}}">
+      <view class="title">这个位置有多大</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="description">以实测值为准。宽和深都沿边量，净高量到上方最近的遮挡物。</view>
+      <view wx:if="{{form.photo && form.region}}" class="annotation small-photo"><image src="{{form.photo}}" mode="widthFix"/><view class="region" style="{{regionCss}}"></view></view>
+      <view wx:if="{{form.region}}" class="muted">下方尺寸对应照片框选范围，单位为厘米。</view>
+      <view class="legend"><text>后边</text><text>前方为取物和通行方向</text></view>
+      <view class="dimension-grid">
+        <label wx:for="{{sizeFields}}" wx:key="key" class="field">
+          <text>{{item.label}}</text><view class="input-wrap">
+            <input value="{{form[item.key]}}" type="digit" data-key="{{item.key}}" bindinput="change" placeholder="填写尺寸"/>
+            <text>cm</text>
+          </view>
+        </label>
+      </view>
+      <view class="description">{{form.zone === 'desk' ? '前方留空沿桌面前沿保留学习区。' : '前方留空沿区域前沿保留通道或开门深度。'}}</view>
+      <block wx:if="{{form.zone === 'bed'}}">
+        <template is="opening-controls" data="{{form}}"/>
+        <label class="field" wx:if="{{form.openingType !== 'open'}}"><text>{{form.openingType === 'door' ? '柜门开启半径' : '抽屉拉出深度'}} cm</text>
+          <view class="input-wrap"><input type="digit" value="{{form.openingDepth}}" data-key="openingDepth" bindinput="change"/></view></label>
+      </block>
+      <view class="section-title">需要保留的物品</view>
+      <view wx:for="{{form.items}}" wx:for-item="object" wx:for-index="objectIndex" wx:key="id" class="object">
+        <view class="object-head">
+          <input class="name-input" value="{{object.name}}" placeholder="物品名称" data-index="{{objectIndex}}" data-key="name" bindinput="changeItem"/>
+          <button class="text-btn" data-index="{{objectIndex}}" bindtap="deleteItem">移除</button>
+        </view>
+        <view class="dimension-grid object-dims">
+          <label wx:for="{{objectFields}}" wx:key="key" class="field">
+            <text>{{item.label}} cm</text>
+            <view class="input-wrap"><input type="digit" value="{{object[item.key]}}" data-index="{{objectIndex}}" data-key="{{item.key}}" bindinput="changeItem"/></view>
+          </label>
+        </view>
+        <label class="switch-row"><text>固定位置</text><switch checked="{{object.fixed}}" color="#275343" data-index="{{objectIndex}}" data-key="fixed" bindchange="changeItem"/></label>
+        <button wx:if="{{object.fixed}}" class="text-btn" data-index="{{objectIndex}}" bindtap="locateFixed">在图上点位置</button>
+        <view wx:if="{{object.fixed && fixedIndex === objectIndex && form.width > 0 && form.depth > 0}}" class="location-box">
+          <view class="muted">点选物件左后角，地图上方为区域后边。</view>
+          <view id="fixed-map" class="floor fixed-map" style="aspect-ratio:{{form.width}} / {{form.depth}}" bindtouchend="setFixedPosition">
+            <view class="footprint existing" style="left:{{object.x/form.width*100}}%;top:{{object.y/form.depth*100}}%;width:{{object.width/form.width*100}}%;height:{{object.depth/form.depth*100}}%">{{object.name}}</view>
+          </view>
+        </view>
+        <view wx:if="{{object.fixed}}" class="dimension-grid">
+          <label class="field"><text>距左边 cm</text><view class="input-wrap"><input type="digit" value="{{object.x}}" data-index="{{objectIndex}}" data-key="x" bindinput="changeItem"/></view></label>
+          <label class="field"><text>距后边 cm</text><view class="input-wrap"><input type="digit" value="{{object.y}}" data-index="{{objectIndex}}" data-key="y" bindinput="changeItem"/></view></label>
+        </view>
+      </view>
+      <button class="secondary add" bindtap="addItem">添加已有物品或固定占位</button>
+      <button class="primary" bindtap="next">选择改造偏好</button>
+    </block>
+
+    <block wx:if="{{step === 3}}">
+      <view class="title">你想怎么改</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="description">同样的尺寸可试两套布置。预算按示例物件的估算价格校验。</view>
+      <image wx:if="{{form.reference}}" class="source" src="{{form.reference}}" mode="aspectFill" aria-label="改造参考照片"/>
+      <button wx:for="{{styleOptions}}" wx:key="id" class="zone choice {{form.style === item.id ? 'selected' : ''}}" data-value="{{item.id}}" bindtap="selectStyle">
+        <image class="style-photo" mode="aspectFill" src="/assets/style-{{item.id}}.jpg"/><view><view class="zone-title">{{item.name}}</view><view class="muted">{{item.detail}}</view></view><text>{{form.style === item.id ? '已选' : '选择'}}</text>
+      </button>
+      <view wx:if="{{form.marks.length}}" class="muted">参考元素 <text wx:for="{{form.marks}}" wx:key="label">{{item.label}}　</text></view>
+      <view class="section-title">最多添置</view>
+      <view class="pills"><button wx:for="{{[1,2,3]}}" wx:key="*this" class="{{form.maxAdditions == item ? 'on' : ''}}" data-key="maxAdditions" data-value="{{item}}" bindtap="setOption">{{item}} 件</button></view>
+      <label class="field budget"><text>添置预算</text><view class="input-wrap">
+        <input value="{{form.budget}}" data-key="budget" bindinput="change" type="digit" placeholder="可填 0"/>
+        <text>元</text>
+      </view></label>
+      <button class="primary" bindtap="next">生成尺寸方案</button>
+    </block>
+
+    <block wx:if="{{step === 4 && plan}}">
+      <view class="title">尺寸布局</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="plan-status {{plan.issues.length ? 'problem' : ''}}">{{plan.issues.length ? '待调整尺寸或占位' : plan.addition ? '这套方案摆得下' : '可保留当前布局'}}</view>
+      <view class="muted">{{plan.title}} · 可用净高 {{plan.space.height}} cm</view>
+      <view class="drawing-card">
+        <view class="draft-outline" style="width: {{mapWidth}}rpx;">
+          <view class="width-ruler"><text>{{plan.space.width}} × {{plan.space.depth}} cm</text></view>
+          <view class="draft-face">
+            <view class="depth-ruler"><text>{{plan.space.depth}} cm</text></view>
+            <view class="floor" id="layout-map" style="width:{{mapWidth}}rpx;height:{{mapHeight}}rpx" bindtouchend="tapMap">
+              <block wx:for="{{drawing}}" wx:key="id">
+                <view wx:if="{{!item.hidden}}" class="footprint {{item.kind}} {{item.id === selectedId ? 'picked' : ''}} {{item.id === selectedId && dragConflict ? 'drag-conflict' : ''}}"
+                  style="{{item.css}}{{item.id === selectedId ? dragCss : ''}}" data-id="{{item.id}}"
+                  bindtouchstart="beginDrag" catchtouchmove="moveDrag" catchtouchend="endDrag" bindtouchcancel="cancelDrag">{{item.name}}</view>
+              </block>
+              <view wx:for="{{plan.openings}}" wx:key="id" class="opening {{item.conflict ? 'opening-conflict' : ''}}" style="{{item.css}}">{{item.label}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{dragConflict}}" class="drag-feedback" aria-role="status">{{dragConflict}}</view>
+      <view class="plan-legend">
+        <view><text class="legend-swatch"></text><text>已有物品</text></view>
+        <view wx:if="{{plan.addition}}"><text class="legend-swatch added"></text><text>新增物品</text></view>
+        <view wx:if="{{plan.front}}"><text class="legend-swatch reserved"></text><text>{{form.zone === 'desk' ? '书写区' : '通行区'}} {{plan.front}} cm</text></view>
+      </view>
+      <view class="notice dangerous" wx:for="{{plan.issues}}" wx:key="*this">{{item}}</view>
+      <view class="notice" wx:for="{{plan.warnings}}" wx:key="*this">{{item}}</view>
+      <view wx:if="{{adjustable.length}}" class="layout-item">
+        <view class="section-title">调整摆放</view>
+        <view class="muted">拖动物件，或先选物件再点图中空白位置。</view>
+        <view class="pills"><button wx:for="{{adjustable}}" wx:key="id" data-id="{{item.id}}" class="{{item.id === selectedId ? 'on' : ''}}" bindtap="chooseItem">{{item.name}}</button></view>
+        <view class="pills"><button bindtap="rotateSelected">旋转 90°</button><button bindtap="resetPlacement">恢复自动摆放</button></view>
+      </view>
+      <template wx:if="{{form.zone === 'bed'}}" is="opening-controls" data="{{form}}"/>
+      <view wx:if="{{plan.clearance}}" class="notice">主件三轴余量　宽 {{plan.clearance.width}} / 深 {{plan.clearance.depth}} / 高 {{plan.clearance.height}} cm</view>
+      <view wx:for="{{plan.additions}}" wx:key="id" class="spec-row">
+        <view class="zone-title">{{item.name}}</view>
+        <view>{{item.width}} × {{item.depth}} × {{item.height}} cm · {{item.sourceUrl ? '参考价' : '演示估价'}} ¥{{item.price}}</view>
+        <view class="muted">{{item.source}}</view>
+      </view>
+      <view class="muted">{{plan.source}}</view>
+      <template wx:if="{{!plan.issues.length}}" is="capacity" data="{{result:plan}}"/>
+      <button wx:if="{{!plan.issues.length}}" class="primary" bindtap="next">比较方案</button>
+      <button wx:else class="primary" bindtap="tryAlternative">更换规格并校验</button>
+      <view class="pills">
+        <button data-step="2" bindtap="edit">调整尺寸</button><button wx:if="{{!plan.issues.length}}" bindtap="tryAlternative">换规格</button>
+        <button wx:if="{{!plan.issues.length}}" data-step="5" bindtap="edit">效果预览</button><button data-step="3" bindtap="edit">调整预算</button>
+      </view>
+    </block>
+
+    <block wx:if="{{step === 5 && plan}}">
+      <view class="title">效果预览</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <button wx:if="{{form.photo}}" class="secondary" bindtap="togglePreviewExample">{{previewExample ? '返回我的空间照片' : '打开离线前后演示'}}</button>
+      <block wx:if="{{form.photo && !previewExample}}">
+        <view class="annotation"><image mode="widthFix" src="{{form.photo}}" aria-label="当前空间原图与框选范围"/><view wx:if="{{form.region}}" class="region" style="{{regionCss}}"></view></view>
+        <view class="muted">空间原图 · 摆放尺寸见俯视图</view>
+      </block>
+      <block wx:if="{{previewExample}}">
+        <view class="muted">离线前后照片使用 100 × 55 cm 的书桌场景，当前方案的实际摆法见尺寸图。</view>
+        <view class="offline-photo">
+          <image src="/assets/desk-example-after.jpg" mode="scaleToFill" aria-label="风格演示效果"/>
+          <view class="before-clip" style="width:{{previewSplit}}%"><image src="/assets/desk-example.jpg" mode="scaleToFill" aria-label="演示改造前"/></view>
+          <view wx:if="{{previewSplit > 0 && previewSplit < 100}}" class="split-line" style="left:{{previewSplit}}%"></view>
+          <view class="preview-switch" aria-label="切换前后照片">
+            <button class="{{previewMode === 'before' ? 'selected' : ''}}" data-mode="before" bindtap="selectPreview" aria-label="{{previewMode === 'before' ? '改造前，当前照片' : '改造前'}}">改造前</button>
+            <button class="{{previewMode === 'after' ? 'selected' : ''}}" data-mode="after" bindtap="selectPreview" aria-label="{{previewMode === 'after' ? '方案效果，当前照片' : '方案效果'}}">方案效果</button>
+          </view>
+        </view>
+        <view class="muted">拖动对比 · 左侧改造前，右侧风格示例</view>
+        <slider min="0" max="100" value="{{previewSplit}}" bindchanging="changeSplit" bindchange="changeSplit" activeColor="#648448" aria-label="拖动比较前后照片"/>
+      </block>
+      <view wx:if="{{form.marks.length}}" class="muted">参考元素 <text wx:for="{{form.marks}}" wx:key="label">{{item.label}}　</text></view>
+      <view wx:for="{{plan.additions}}" wx:key="id" class="spec-row">
+        <view class="zone-title">{{item.name}}</view><view>{{item.width}} × {{item.depth}} × {{item.height}} cm · 预算样值 ¥{{item.price}}</view>
+        <button class="secondary" data-id="{{item.id}}" bindtap="openAR">真机 AR 核对占地</button>
+      </view>
+      <view class="pills"><button data-step="4" bindtap="edit">查看尺寸</button><button bindtap="next">比较方案</button></view>
+    </block>
+
+    <block wx:if="{{step === 6 && plan && other}}">
+      <view class="title">比较两种方案</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="description">两套方案使用同一组尺寸和留空条件。</view>
+      <view class="summary">
+        <view class="zone-title">{{plan.title}}</view>
+        <view class="muted">估算添置 ¥{{plan.price}} · 扣除留空后剩余 {{plan.usableFree}} cm²</view>
+        <template is="floor" data="{{drawing, mapWidth, mapHeight, openings:plan.openings}}"/>
+        <template is="capacity" data="{{result:plan}}"/>
+        <button class="primary" bindtap="choosePlan">采用{{plan.title}}</button>
+      </view>
+      <view class="summary">
+        <view class="zone-title">{{other.title}}</view>
+        <view wx:if="{{other.issues.length}}" class="notice dangerous">{{other.issues[0]}}</view>
+        <block wx:else>
+          <view class="muted">估算添置 ¥{{other.price}} · 扣除留空后剩余 {{other.usableFree}} cm²</view>
+          <template is="floor" data="{{drawing: otherDrawing, mapWidth, mapHeight, openings:other.openings}}"/>
+          <template is="capacity" data="{{result:other}}"/>
+          <button class="secondary add" data-other="{{true}}" bindtap="choosePlan">采用{{other.title}}</button>
+        </block>
+      </view>
+    </block>
+
+    <block wx:if="{{step === 7 && plan}}">
+      <view class="title library-title">改造清单</view>
+      <image class="title-wave" src="/assets/editorial-wave.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="description">{{plan.title}} · {{plan.space.width}} × {{plan.space.depth}} cm</view>
+      <checkbox-group bindchange="checkStep">
+        <label class="checkline" wx:for="{{checklist}}" wx:key="text"><checkbox value="{{item.text}}" checked="{{item.checked}}"/><text>{{item.text}}</text></label>
+      </checkbox-group>
+      <block wx:if="{{savedView}}">
+        <view class="notice" role="status">清单已保存在「我的」。</view>
+        <button class="primary" data-step="8" bindtap="switchTab">返回我的清单</button>
+      </block>
+      <block wx:else>
+        <button class="secondary add" data-step="4" bindtap="edit" disabled="{{saving}}">返回布局</button>
+        <button class="primary" loading="{{saving}}" disabled="{{saving}}" bindtap="save">{{saving ? '保存中…' : '保存到本机'}}</button>
+      </block>
+    </block>
+    <view wx:if="{{error}}" class="notice dangerous" role="alert">{{error}}</view>
+  </block>
+</view>
+</scroll-view>
+
+<view class="app-tabs" aria-label="底部导航">
+  <button class="app-tab {{step === 0 ? 'is-current' : ''}}" data-step="0" bindtap="switchTab" disabled="{{saving}}" aria-label="{{step === 0 ? '首页，当前页面' : '首页'}}">
+    <image src="/assets/tab-home.svg" mode="aspectFit" aria-hidden="true"/><text>首页</text>
+  </button>
+  <button class="app-tab {{step === 8 || (step === 7 && savedView) ? 'is-current' : ''}}" data-step="8" bindtap="switchTab" disabled="{{saving}}" aria-label="{{step === 8 || (step === 7 && savedView) ? '我的，当前页面' : '我的'}}">
+    <image src="/assets/tab-mine.svg" mode="aspectFit" aria-hidden="true"/><text>我的</text>
+  </button>
+</view>
+

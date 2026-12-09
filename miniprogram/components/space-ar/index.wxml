@@ -1,0 +1,15 @@
+<xr-scene ar-system="modes:Plane;planeMode:1" bind:ready="sceneReady" bind:ar-ready="cameraReady">
+  <xr-assets>
+    <xr-asset-material asset-id="storage-material" effect="standard" />
+  </xr-assets>
+  <xr-ar-tracker mode="Plane">
+    <xr-mesh geometry="cube" scale="0.09 0.002 0.09" material="storage-material" uniforms="u_baseColorFactor:0.65 0.83 0.63 1" />
+  </xr-ar-tracker>
+  <xr-node node-id="storage" visible="false">
+    <xr-mesh geometry="cube" position="{{lift}}" scale="{{scale}}" material="storage-material" uniforms="u_baseColorFactor:0.27 0.53 0.40 1" />
+  </xr-node>
+  <xr-camera node-id="ar-camera" background="ar" is-ar-camera />
+  <xr-light type="ambient" color="1 1 1" intensity="1" />
+  <xr-light type="directional" color="1 1 1" intensity="2" rotation="30 120 30" />
+</xr-scene>
+

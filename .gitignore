@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+.netlify/
+project.private.config.json
+原型V4/小空间改造 V4 单文件.html
+原型V4/小空间改造 V4 UI优化版.html
+原型V4/小空间改造 V4 目录扩充版.html
+原型V4/小空间改造 V4 实测优化版.html
+原型V4/目录扩充版 AI服务.mjs
+原型V4/实测优化版 AI服务.mjs

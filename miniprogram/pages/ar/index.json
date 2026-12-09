@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AR 试摆",
+  "usingComponents": {
+    "space-ar": "../../components/space-ar/index"
+  }
+}

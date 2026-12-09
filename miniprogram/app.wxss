@@ -1,0 +1,23 @@
+@import "./assets/display-serif.wxss";
+page {
+  --app-font: "Space Display Serif", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --paper: #f6f3eb;
+  --surface: #fffdf8;
+  --ink: #25261f;
+  --muted: #40463a;
+  --line: #dcd6c9;
+  --forest: #424c2d;
+  --sage: #ebeedc;
+  --signal: #d9e49e;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--app-font);
+  font-size: 28rpx;
+  font-weight: 500;
+}
+button, input, textarea, picker { font-family: var(--app-font); }
+.input-placeholder, .textarea-placeholder { color: var(--muted); font-weight: 600; }
+button { color: inherit; font-size: inherit; line-height: 1.45; text-align: left; padding: 0; margin: 0; border-radius: 0; background: transparent; }
+button::after { border: 0; }
+button[disabled] { opacity: .74; }
+

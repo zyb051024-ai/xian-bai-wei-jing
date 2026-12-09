@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/studio/index",
+    "pages/ar/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "小空间改造",
+    "navigationBarBackgroundColor": "#f6f3eb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f3eb"
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "在真实桌面或地面上试摆已选物件"
+    }
+  }
+}

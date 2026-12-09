@@ -1,0 +1,13 @@
+<view wx:if="{{active && width}}" class="viewfinder">
+  <space-ar id="space-ar" style="width: {{width}}px; height: {{height}}px" width="{{width}}" height="{{height}}" scale="{{scale}}" lift="{{lift}}" bind:status="update"/>
+</view>
+<view class="controls">
+  <view class="name" wx:if="{{name}}">{{name}}</view>
+  <view class="sizes" wx:if="{{dimensionLabel}}">{{dimensionLabel}}</view>
+  <view class="status" role="status">{{message}}</view>
+  <view class="actions">
+    <button bindtap="back">返回方案</button>
+    <button wx:if="{{active}}" class="reset" bindtap="reset">重新找平面</button>
+  </view>
+</view>
+

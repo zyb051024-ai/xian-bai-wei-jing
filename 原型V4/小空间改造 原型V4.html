@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小空间改造 · 原型 V4</title><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="description" content="按实测尺寸规划桌面或床边，比较收纳与电竞布局。"><meta name="theme-color" content="#f6f3eb">
+<style>
+:root{--paper:#f8f7f2;--white:#fffefa;--ink:#20342b;--muted:#515f56;--rule:#dce0d5;--green:#254d3d;--soft:#e4ece2;--warm:#f1ede2;--accent:#a24a2b}
+*{box-sizing:border-box}body{margin:0;background:#e7ebe2;color:var(--ink);font-family:var(--app-font,serif);font-size:14px;line-height:1.55}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid #46785e;outline-offset:2px}p,h1,h2,h3,ol{margin:0}img{display:block;width:100%;object-fit:cover}button:disabled{cursor:default;opacity:.45}::selection{background:#d6e7d4;color:var(--ink)}
+.review{max-width:1020px;margin:auto;padding:42px 28px 56px}.review-head{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid #b8c5b6;padding-bottom:24px;margin-bottom:28px}.review-head h1,.board-head h1{font-family:inherit;font-size:42px;line-height:1.1;letter-spacing:-.045em}.review-head p,.board-head p{margin-top:9px;color:var(--muted)}.review-body{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,390px) minmax(42px,.5fr);gap:40px;align-items:start}
+.navlist{padding:2px 0;display:grid;gap:3px;align-content:start}.navlist button{display:flex;text-align:left;border:0;border-bottom:1px solid #c8d2c5;background:none;padding:11px 7px;gap:12px;align-items:center}.navlist button[aria-current=step]{background:#d7e4d6}.num,.metric strong,.field input,.dimension,.mini-metric strong{font-variant-numeric:tabular-nums}.num{color:#495e52;font-size:11px;letter-spacing:.06em}.project-note{font-size:12px;color:var(--muted);padding-top:16px}
+.device{background:var(--paper);border:1px solid #9dac9f;border-radius:23px;overflow:hidden;max-width:390px;min-height:682px;width:100%;margin:auto}.appbar{height:47px;display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;padding:0 16px;border-bottom:1px solid var(--rule);background:var(--white);text-align:center;font-weight:700;font-size:13px}.appbar .back{justify-self:start;border:0;background:none;padding:7px 7px 7px 0;color:var(--green);font-size:12px}.stage{text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.progress{height:3px;background:#dce5d9}.progress i{height:100%;display:block;background:#477058}.content{padding:19px 20px 22px}.title{font-size:28px;line-height:1.19;letter-spacing:-.028em;font-weight:750}.lead{color:var(--muted);font-size:13px;margin:7px 0 16px;line-height:1.56}.section{font-size:15px;font-weight:750;margin:16px 0 8px}.sub{font-size:12px;color:var(--muted)}.caption{font-size:11px;color:var(--muted);margin-top:5px}.hero{position:relative;margin:0 0 15px;border-radius:14px;overflow:hidden}.hero img{height:199px;object-position:center 57%}.hero figcaption{position:absolute;bottom:10px;left:10px;padding:4px 8px;background:var(--white);border-radius:20px;font-size:10px;color:var(--ink)}
+.entry{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:11px 1px;min-height:58px}.entry:last-of-type{border-bottom:1px solid var(--rule)}.entry strong,.style-option strong{display:block;font-size:15px}.entry small,.style-option small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.ico{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--soft)}.ico svg,.arrow svg{display:block}.arrow{display:inline-flex}.btn{border:1px solid #8da692;border-radius:10px;min-height:44px;padding:8px 12px;background:transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}.btn.primary{background:var(--green);border-color:var(--green);color:#fffdfa}.btn.text{border:0;padding-left:0;color:var(--green)}.actions{display:flex;gap:8px;margin-top:15px}.actions .btn{flex:1}.split .btn{flex:1 1 auto}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.photo{margin:0;border:1px solid var(--rule);border-radius:13px;overflow:hidden;background:var(--white)}.photo img{height:220px;object-position:center 55%}.photo figcaption{padding:8px 10px}.photo-empty{height:145px;display:grid;place-items:center;background:var(--soft);color:var(--green);font-weight:700}.photo-tools{margin-top:9px;display:grid;gap:4px}.photo-tools button{justify-content:space-between;text-align:left;padding:7px 0;border-bottom:1px solid var(--rule);border-radius:0}.note{padding:9px 10px;background:var(--warm);border-radius:8px;margin-top:11px;font-size:12px;color:#4d5147}.sizegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{display:block;min-width:0}.field span{font-size:11px;font-weight:700;display:block;margin-bottom:3px}.field div{height:36px;display:flex;align-items:center;background:var(--white);border:1px solid #ccd7ca;border-radius:8px;padding:0 8px;gap:3px}.field input{width:100%;min-width:0;border:0;background:transparent;font-weight:720;color:var(--ink);font-size:16px}.field small{font-size:10px;color:var(--muted);white-space:nowrap}
+.objects{border-top:1px solid var(--rule)}details.object{border-bottom:1px solid var(--rule)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:7px;align-items:center;padding:9px 0;font-size:13px}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:4px;color:#315944;font-size:16px}details[open] summary::after{content:"−"}.object .object-edit{padding:0 0 9px}.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.object-actions{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:5px;font-size:12px}.object-actions button{background:none;border:0;color:var(--accent);padding:6px}.object-fields{margin-top:5px}.style-option{display:grid;grid-template-columns:33px 1fr 16px;gap:9px;align-items:center;width:100%;text-align:left;background:var(--white);border:1px solid var(--rule);border-radius:11px;padding:10px;margin-bottom:7px;min-height:64px}.style-option[aria-pressed=true]{background:var(--soft);border-color:#8aa690}.swatch{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#293d37 50%,#ab886a 50%)}.swatch.minimal{background:linear-gradient(135deg,#d3c9ae 50%,#edebe0 50%)}.radio{width:14px;height:14px;border:1px solid #7d9783;border-radius:50%}.style-option[aria-pressed=true] .radio{background:var(--green);box-shadow:inset 0 0 0 3px var(--soft)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 13px;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.metric{padding:0 8px;border-left:1px solid var(--rule);min-width:0}.metric:first-child{padding-left:0;border:0}.metric strong{display:block;font-size:16px;line-height:1.2;white-space:nowrap}.metric small{font-size:10px;color:var(--muted);white-space:nowrap}.plan-label{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:10px;margin:3px 0}.floor-wrap{width:100%;display:grid;place-items:center;min-height:50px}.floor{position:relative;background-color:#fbfcf6;background-image:linear-gradient(#e4e8dc 1px,transparent 1px),linear-gradient(90deg,#e4e8dc 1px,transparent 1px);background-size:14px 14px;outline:1px solid #789382;overflow:hidden;isolation:isolate;width:var(--w);aspect-ratio:var(--ratio);max-width:100%}.box{position:absolute;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #90a698;font-size:10px;text-align:center;line-height:1.05;background:#dfe8de;padding:1px;word-break:break-all}.box.new{background:#336950;color:#fff}.box.clear{background:repeating-linear-gradient(135deg,#f1f0e4,#f1f0e4 5px,#e7e8d9 5px,#e7e8d9 7px);border-color:#c1c5aa;color:#364d39}.box.conflict{color:#622d21;background:#f4c5b6}.key{display:flex;gap:11px;color:var(--muted);font-size:10px;margin:6px 0 11px}.key i{display:inline-block;width:8px;height:8px;background:#dfe8de;border:1px solid #99ab9a;margin-right:4px}.key .new i{background:#336950}.key .clear i{background:#f0efdf}
+.itemline{border-top:1px solid var(--rule);padding:9px 0 0}.itemline h3{font-size:15px}.status{font-size:11px;color:#3c5845}.issue{background:#fae9e2;padding:10px;border-radius:8px;color:#763821;font-size:12px}.camera{position:relative;border-radius:12px;overflow:hidden;background:#bdcbbb;margin:8px 0 10px}.camera img{height:320px;object-position:center 58%}.camera .demo{position:absolute;top:10px;left:10px;background:var(--white);border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}.marker{position:absolute;left:14%;top:47%;width:30%;height:9%;transform:skew(-25deg,4deg);border:2px dashed #ddf5bc;background:#294f3fcc;display:grid;place-items:center;color:white;font-size:11px;font-weight:800;white-space:nowrap}.marker span{transform:skew(25deg,-4deg)}.mini-metric{display:grid;gap:3px}.mini-metric strong{color:#1f4634;font-size:16px}.compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compare{min-width:0;border:1px solid var(--rule);border-radius:10px;background:var(--white);padding:8px}.compare h3{font-size:14px;margin-bottom:6px}.compare .box{font-size:7px;padding:0}.compare .btn{min-height:39px;width:100%;padding:4px;font-size:12px;margin-top:8px}.compare-line{font-size:11px;color:var(--muted);margin-top:5px;min-height:33px}.checklist{list-style:none;padding:0;display:grid}.checklist li{border-bottom:1px solid var(--rule)}.checklist label{display:flex;align-items:flex-start;gap:9px;padding:10px 0;cursor:pointer}.checklist input{margin:3px 0 0;accent-color:var(--green)}.checklist li:first-child{border-top:1px solid var(--rule)}.saved{padding:8px 0;color:var(--green);font-weight:700;font-size:12px}.board{padding:38px 42px 30px;width:1720px}.board-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #afbeb0;padding-bottom:22px;margin-bottom:24px}.board-tag{font-size:13px;color:var(--muted)}.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}.board-cell{min-width:0}.board-title{margin:0 0 8px;font-size:15px;font-weight:750}.board-title span{font-size:11px;font-variant-numeric:tabular-nums;margin-right:8px;color:var(--muted)}.board-caption{font-size:12px;color:var(--muted);margin-top:16px}.single{width:392px;max-width:100%}.single .device{border-radius:0;border:0}.single .content{padding-bottom:20px}
+@media(max-width:750px){.review{padding:22px 14px 34px}.review-body{display:flex;flex-direction:column;align-items:center;gap:13px}.navlist{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:3px}.navlist button{flex-direction:column;gap:0;padding:5px 2px;text-align:center}.project-note{display:none}.review-head h1{font-size:28px}.review-head{margin-bottom:15px}.review-head p{font-size:12px}.device{min-height:0}.review-head>.board-tag{display:none}}
+
+:root{--paper:#f5f5ed;--white:#fffef8;--ink:#172b21;--muted:#4b6255;--rule:#d2dccd;--green:#1b4635;--soft:#e4ece0;--warm:#f0ead7;--accent:#975124;--signal:#deec9b;--stroke:#96ad92}
+html{scroll-behavior:smooth}body{background:#e2e9df;color:var(--ink)}button,input{font-family:inherit}.skip{position:fixed;top:8px;left:10px;z-index:5;padding:12px 20px;background:#fff;color:var(--green);transform:translateY(-160%)}.skip:focus{transform:none}.review{max-width:1050px}.review-head{border-color:#93aa97}.brandline{display:flex;align-items:center;gap:13px}.wordmark-badge,.app-mark{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:var(--signal);border-radius:11px;width:42px;height:42px;flex:none}.wordmark-badge svg,.app-mark svg{width:23px;height:23px}.review-head h1,.board-head h1{font-weight:750;letter-spacing:-.03em}.review-head p{max-width:35em}
+.review-body{grid-template-columns:minmax(172px,1fr) minmax(0,390px) minmax(150px,1fr);gap:36px}.navlist{gap:3px}.navlist button{min-height:44px;border-radius:8px;border-bottom:0;padding:10px 9px}.navlist button[aria-current=step]{background:#f3f7eb;box-shadow:inset 0 0 0 1px #a9bfa7;font-weight:700}.navlist .num{display:grid;place-items:center;width:32px;min-height:24px;border-radius:5px;background:#d2e1d0}.device{background:var(--paper);min-height:712px}.appbar{height:50px;padding:0 17px}.appbar .brandline{justify-content:center;gap:5px;white-space:nowrap}.app-mark{width:21px;height:21px;border-radius:5px}.app-mark svg{width:14px;height:14px}.appbar .back{min-height:44px}.progress{height:3px;background:#dce6d5}.progress i{background:#4a7356}.content{padding:18px 19px 22px}.title{font-size:28px;max-width:15em;letter-spacing:-.035em}.lead{margin:6px 0 13px}.section{margin-top:13px}.dimension,.measure-width,.measure-depth{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:650}
+.hero{border-radius:13px;border:1px solid #577358;background:#203c2e;margin:0 0 12px}.hero img{height:222px;object-position:center 62%}.hero-graphic{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#14291db8 0%,transparent 49%)}.hero-scan{position:absolute;inset:12px;color:#f4f8dd;opacity:.95;background:linear-gradient(currentColor,currentColor) left top/18px 1px no-repeat,linear-gradient(currentColor,currentColor) left top/1px 18px no-repeat,linear-gradient(currentColor,currentColor) right top/18px 1px no-repeat,linear-gradient(currentColor,currentColor) right top/1px 18px no-repeat,linear-gradient(currentColor,currentColor) right bottom/18px 1px no-repeat,linear-gradient(currentColor,currentColor) right bottom/1px 18px no-repeat,linear-gradient(currentColor,currentColor) left bottom/18px 1px no-repeat,linear-gradient(currentColor,currentColor) left bottom/1px 18px no-repeat}.hero-badge{position:absolute;left:22px;bottom:25px;color:#f8f8df}.hero-badge strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums;display:block;font-weight:650}.hero-badge span{font-size:11px;display:block;line-height:1.4}.hero-mini{position:absolute;right:22px;bottom:24px;width:69px;height:47px;border:1px solid #e2efc1;background:#173a29de;padding:6px;display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:repeat(2,1fr);gap:3px;border-radius:5px}.hero-mini i{background:#99b49b;border-radius:1px}.hero-mini i:nth-child(1){background:var(--signal)}.hero-mini i:nth-child(4){grid-column:span 3;background:repeating-linear-gradient(135deg,#7d9e81,#7d9e81 2px,#315740 2px,#315740 4px)}.entry{min-height:55px}.ico{background:#e0ebcf;color:#1d5239}.entry:nth-of-type(2) .ico{background:#eee9d9;color:#654e35}.btn.primary{background:var(--green);color:#fbfdf1}.btn{transition:transform .16s ease,background-color .16s ease,border-color .16s ease;min-height:44px}.btn:active,.entry:active{transform:translateY(1px) scale(.985)}@media(hover:hover) and (pointer:fine){.btn:hover,.navlist button:hover{background:#e1ead8}.btn.primary:hover{background:#276048}.btn:hover:not(.text){transform:translateY(-1px)}.entry:hover{transform:translateY(-2px);background:#eaf0e3}.style-option:hover{border-color:#8aa790;transform:translateY(-2px)}.hero img,.photo img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.hero:hover img,.photo:hover img{transform:scale(1.025)}}.entry,.style-option{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.photo{position:relative}.photo img{height:245px;object-position:center 60%}.photo figcaption{display:none}.photo-tools button{min-height:44px}.camera{border-color:#849e83;border-style:solid;border-width:1px}.camera img{height:323px}.camera .demo{color:#172b21;background:#f6f4e5}.camera .marker{background:#245139ab;border-color:#e3f2a3}
+.measure-visual{position:relative;height:96px;overflow:hidden;border:1px solid #aec1a9;border-radius:10px;margin:-2px 0 10px;background:#e8eedf;color:#284a35}.measure-visual .gridplane{position:absolute;left:19%;right:25%;top:22px;bottom:14px;border:1px solid #416f53;background:linear-gradient(#9db59d5e 1px,transparent 1px),linear-gradient(90deg,#9db59d5e 1px,transparent 1px),#f6f7ea;background-size:11px 11px}.measure-visual .gridplane:after{content:"";position:absolute;inset:65% 0 0;border-top:1px dashed #557b58;background:repeating-linear-gradient(135deg,#dde8c6 0 3px,#eff2dc 3px 6px)}.measure-width,.measure-depth{position:absolute;font-size:10px;line-height:15px}.measure-width{left:19%;right:25%;top:4px;text-align:center;background:linear-gradient(#64836a,#64836a) center/100% 1px no-repeat}.measure-width b,.measure-depth b{background:#e8eedf;padding:0 4px}.measure-depth{right:8px;top:41px}.measure-depth:before{content:"";position:absolute;left:-7px;width:4px;top:-18px;height:55px;border:1px solid #6f8b70;border-right:0}.measure-square{position:absolute;left:7%;bottom:18px;width:22px;height:22px;border:1px solid #74937a;border-radius:3px;font-size:9px;display:grid;place-items:center}.field div{height:40px}.field input{min-height:30px}.field div:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #92ab8240}
+.style-option{grid-template-columns:75px 1fr 16px;min-height:71px;padding:8px;gap:9px}.style-option .swatch{width:73px;height:49px;position:relative;display:block;overflow:hidden;border:1px solid #547661;background:#183b2c;border-radius:6px}.style-option .swatch.minimal{background:#efe8d6;border-color:#b5ae96}.swatch::before{content:"";position:absolute;inset:3px;background:linear-gradient(#cde0c92c 1px,transparent 1px),linear-gradient(90deg,#cde0c92c 1px,transparent 1px);background-size:7px 7px}.swatch .s-desk{position:absolute;inset:10px 7px 7px;border:1px solid #a9bf9d;border-radius:3px;background:#315341}.swatch .s-desk::before{content:"";position:absolute;inset:3px 20px 9px 15px;background:#b6cc9e;border-radius:1px}.swatch .s-desk::after{content:"";position:absolute;bottom:4px;right:6px;width:16px;height:4px;background:#e1ec9d}.swatch.minimal .s-desk{background:#ded4b4;border-color:#7a8a63}.swatch.minimal .s-desk::before{inset:3px auto 3px 4px;width:9px;background:repeating-linear-gradient(90deg,#7d9064 0 2px,#f6efd9 2px 3px)}.swatch.minimal .s-desk::after{background:#f9f5e8;width:24px;height:15px;right:6px;bottom:5px;border:1px solid #a2aa86}
+.metrics{background:#e6eee0;border:1px solid #b6c7b2;border-radius:9px;padding:8px 6px}.metric{border-color:#b8cbb3}.metric:first-child{padding-left:2px}.plan-label{font-weight:650}.plot{padding:6px 0 0}.floor{outline-color:#65866d;background-color:#fafaf0;background-size:12px 12px;border-radius:1px}.box.new{background:#2a6147}.box.clear{background:repeating-linear-gradient(135deg,#f0efd9,#f0efd9 4px,#e4e8cb 4px,#e4e8cb 6px)}.key i{border-radius:2px}.itemline{padding-top:8px}.itemline .status{font-weight:650}.compare{padding:8px 7px;border-top:3px solid #648365}.compare:nth-child(2){border-top-color:#a08756}.compare .floor{background-size:9px 9px}.compare .mini-metric{border-bottom:1px solid var(--rule);padding-bottom:5px;margin-bottom:7px}.compare .compare-line{margin-top:7px}.compare .btn{min-height:44px}.checkmark-area{display:flex;gap:9px;align-items:center;background:#e4eddb;border:1px solid #bdcdb1;border-radius:9px;margin:0 0 11px;padding:9px;color:#284c37}.checkmark-area .ico{background:#c4d9b1}.check-progress{display:flex;align-items:center;gap:3px;margin-left:auto}.check-progress i{width:11px;height:5px;border-radius:15px;background:#a3b69c}.check-progress i.done{background:#38674a}
+.review-side{align-self:start;position:relative;margin-top:40px;padding:13px;color:#2b503d;border:1px solid #acc0ad;border-radius:14px;background:#edf2e7}.review-side .side-title{font-size:14px;font-weight:750}.review-side p{margin-top:6px;font-size:11px}.review-side .floor-wrap{margin:12px 0 6px}.review-side .floor{border-radius:4px}.review-side .box{font-size:8px}
+.board{background:#e5ebdf}.board-grid{gap:22px}.board .device{min-height:712px}.board .device .content{padding-top:17px}.board-head{border-color:#96ad9a}.board-title span{display:inline-grid;place-items:center;background:#d1e1cb;min-width:35px;border-radius:4px;padding:2px 4px;color:#254a35}.board-caption{margin-top:12px}
+@media(max-width:820px){.review-body{grid-template-columns:minmax(132px,1fr) minmax(0,390px);gap:24px}.review-side{display:none}}
+@media(max-width:640px){.review{padding:16px 11px 28px}.review-head{padding-bottom:12px;margin-bottom:10px}.review-body{display:flex;flex-direction:column;gap:10px}.navlist button{min-height:44px;font-size:11px;padding:5px 2px;white-space:nowrap}.review-head h1{font-size:29px}.wordmark-badge{width:34px;height:34px;border-radius:9px}.device{min-height:0}.content{padding:16px 15px 20px}.hero img{height:207px}.title{font-size:26px}.project-note{display:none}}
+@media(prefers-reduced-motion:no-preference){.review .hero[data-enter]{animation:arrive 560ms cubic-bezier(.22,.8,.2,1) both}@keyframes arrive{from{opacity:.85;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+
+.style-grid,.ai-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:9px}.style-grid .style-option{display:grid;grid-template-columns:1fr 15px;padding:7px;gap:4px;margin:0;min-height:0}.style-grid .style-option .swatch{grid-column:span 2;width:100%;height:33px}.style-grid .style-option strong{font-size:13px}.style-grid .style-option small{font-size:10px}.style-grid .swatch .s-desk{inset:6px 10px 5px}.swatch.wood{background:#b58e58}.swatch.industrial{background:#616a67}.swatch.soft{background:#debca5}.swatch.green{background:#a0b784}.swatch.wood .s-desk{background:#dbc39e}.swatch.industrial .s-desk{background:#353a37}.swatch.soft .s-desk{background:#f5e5d6}.swatch.green .s-desk{background:#49664c}.ai-pair .photo img{height:180px}.ai-pair .photo figcaption{display:block;padding:5px 7px}.ref-row{display:flex;align-items:center;gap:8px;margin-top:7px;color:var(--muted);font-size:11px}.ref-row img{width:42px;height:38px;border-radius:5px}.ai-empty{min-height:106px;display:grid;place-items:center;background:var(--soft);border:1px dashed #8ba18c;border-radius:10px;font-size:12px}.compare-selector{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;font-size:12px}.compare-selector select{min-height:36px;border:1px solid var(--rule);border-radius:7px;padding:4px 7px;font:inherit;color:var(--ink);background:var(--white)}
+:root {
+  --paper: #f6f3eb;
+  --white: #fffdf8;
+  --ink: #25261f;
+  --muted: #59594e;
+  --rule: #dcd6c9;
+  --green: #424c2d;
+  --soft: #ebeedc;
+  --warm: #eee9de;
+  --signal: #d9e49e;
+}
+body { background: #e9e5db; }
+.review-head { border-color: #c7bcab; }
+.review-head h1, .board-head h1, .device .title {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.device { border-color: #c9bfaf; }
+.device .title { font-size: 28px; line-height: 1.25; }
+.device { display:flex; flex-direction:column; overflow:clip; }
+.device .content { flex:1; }
+.device.library-screen .title { font-size:30px; line-height:36px; }
+.library-screen .actions .btn { font-size:16px; line-height:24px; }
+.app-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:4px 12px calc(4px + env(safe-area-inset-bottom)); border-top:1px solid var(--rule); background:var(--white); }
+.review .app-tabs { position:sticky; bottom:0; z-index:2; }
+.app-tab { display:grid; justify-items:center; align-content:center; gap:2px; min-height:48px; border:0; border-radius:8px; background:none; color:var(--muted); font-size:12px; line-height:16px; font-weight:600; }
+.app-tab svg { width:20px; height:20px; }
+.app-tab[aria-current="page"] { color:var(--green); background:var(--soft); }
+.app-tab:hover { background:var(--warm); }
+.mine-list { display:grid; gap:8px; }
+.mine-list .entry { grid-template-columns:minmax(0,1fr) auto; min-height:72px; padding:12px; background:var(--white); border:1px solid var(--rule); border-radius:12px; }
+.mine-list .entry strong { font-size:16px; line-height:24px; }
+.mine-list .entry small { font-size:12px; line-height:16px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.mine-empty { margin:12px 0 0; padding:16px; border:1px solid var(--rule); background:var(--white); border-radius:12px; }
+.mine-empty h3 { font-size:16px; line-height:24px; }
+.mine-empty p { margin-top:4px; color:var(--muted); font-size:14px; line-height:20px; }
+.saved-confirmation { margin-top:12px; padding:12px; border-radius:12px; color:var(--green); background:var(--soft); font-size:14px; line-height:20px; }
+.device .title { text-wrap: balance; }
+.device button, .device summary { touch-action: manipulation; }
+.device :is(select, summary, input[type="checkbox"]):focus-visible { outline: 2px solid #46785e; outline-offset: 2px; }
+.plan-status { display:flex; align-items:center; gap:6px; margin:12px 0 2px; font-size:13px; font-weight:650; color:#3b5745; }
+.plan-status::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.plan-status.problem { color:#793b2c; }
+.plan-status.neutral { color:#53634e; }
+.plan-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--muted); margin:10px 0 15px; }
+.plan-legend span { display:inline-flex; align-items:center; gap:5px; }
+.plan-legend i { width:11px; height:11px; border:1px solid #78836c; border-radius:3px; background:#e3e6d9; }
+.plan-legend .added { background:#c6d2a2; }
+.plan-legend .reserved { background:repeating-linear-gradient(135deg,#edf0e0 0 3px,#a5b38a 3px 4px); }
+.device .layout-item.specification { padding:12px 12px 0; background:var(--white); border:1px solid var(--rule); border-radius:12px; }
+.layout-item .row { align-items:center; flex-wrap:wrap; }
+.layout-item .riser-photo { flex:none; }
+.layout-item .item-copy { min-width:95px; flex:1; overflow-wrap:anywhere; }
+.layout-item .item-estimate { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--green); }
+.layout-item .specification-actions { margin-top:8px; border-top:1px solid var(--rule); }
+.layout-item .specification-actions .btn { font-size:13px; }
+.plan-recovery { margin-top:12px; padding:12px; background:var(--warm); border:1px solid var(--rule); border-radius:12px; }
+.plan-recovery .lead { margin:4px 0 0; }
+.plan-secondary { display:flex; gap:4px 14px; flex-wrap:wrap; margin:4px 0 0; }
+.plan-secondary .btn { justify-content:flex-start; flex:1 1 auto; }
+.plan-materials { margin-top:8px; }
+.plan-materials summary { min-height:44px; }
+.plan-materials .material-strip { margin:6px 0 3px; }
+.measure-visual .gridplane::after { top: var(--reserve-start,100%); }
+.device .lead { font-size: 14px; margin: 9px 0 17px; }
+.appbar, .progress { background: var(--warm); }
+.hero { border: 0; }
+.hero-scan, .hero-mini { display: none; }
+.device .btn { border-radius: 12px; }
+.device .btn.primary { border-radius: 999px; background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.device .btn.primary:enabled:hover { background: #cdd98a; }
+.device .btn.text:enabled:hover { text-decoration: underline; text-underline-offset: 3px; }
+.style-grid .style-option { border-color: var(--rule); background: var(--white); border-radius: 12px; }
+.style-grid .style-option[aria-pressed="true"] { border-color: #819470; background: var(--soft); }
+.navlist button[aria-current="step"], .review-side { background: var(--white); border-color: var(--rule); }
+.drawing-card { padding: 10px 0 0 29px; }
+.draft-outline { width: var(--w); margin-inline: auto; }
+.draft-face { position: relative; }
+.width-ruler, .depth-ruler {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  font-size: 12px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.width-ruler { min-height: 28px; margin-bottom: 8px; }
+.width-ruler::after { position: absolute; bottom: 0; inset-inline: 0; height: 8px; content: ""; border-inline: 1px solid #677a64; background: linear-gradient(#677a64,#677a64) center / 100% 1px no-repeat; }
+.width-ruler span { align-self: start; white-space: nowrap; }
+.depth-ruler { position: absolute; inset-block: 0; right: calc(100% + 8px); width: 18px; border-block: 1px solid #677a64; background: linear-gradient(#677a64,#677a64) center / 1px 100% no-repeat; }
+.depth-ruler span { padding: 4px 0; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); background: var(--paper); }
+.drawing-card .floor { width: 100%; outline: 1px solid #4c614b; border-radius: 4px; }
+.drawing-card .floor.desk-finish { background: #dbbc94 url("desk-oak.jpg") center / 100% 100% no-repeat; }
+.drawing-card .box { background: #e3e6d9; border-color: #76856e; }
+.drawing-card .box.new { background: #c6d2a2; color: var(--ink); transition: background-color .18s, color .18s; }
+.drawing-card .box.clear { background: repeating-linear-gradient(135deg, #e5ebd288 0 4px, #9bae8388 4px 5px), #d5deb6e6; }
+.drawing-card .box.clear span { padding: 3px 7px; border-radius: 20px; font-weight: 700; background: #f4f5e6; }
+.drawing-card .floor.desk-finish .box.new { border: 2px solid #4c614b; box-shadow: inset 0 0 0 3px #aab98a; border-radius: 3px; }
+.drawing-card .desk-finish .box.illustrated { font-size: 0; }
+.drawing-card .desk-finish .box.monitor { background: transparent; border: 0; }
+.drawing-card .desk-finish .monitor::before, .drawing-card .desk-finish .monitor::after { position: absolute; content: ""; border: 1px solid #292c27; border-radius: 3px; }
+.drawing-card .desk-finish .monitor::before { width: 43%; height: 70%; left: 28%; top: 18%; background: #6f7368; }
+.drawing-card .desk-finish .monitor::after { width: 95%; height: 19%; left: 2%; top: 33%; background: #3c4138; }
+.drawing-card .desk-finish .box.books { border: 1px solid #6d694c; border-radius: 2px; background: repeating-linear-gradient(90deg,#c8bd91 0 17%,#696949 17% 21%,#e4dab4 21% 40%,#787657 40% 43%); }
+.drawing-card .box.conflict { background: #efb2a1; border-color: #942e1d; }
+.drawing-card.locating .box.new { background: #427055; color: #fffdf7; }
+.material-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin: 20px 0 16px; }
+.material-strip div { min-width: 0; font-size: 11px; color: var(--muted); }
+.material-sample { display: block; height: 36px; margin-bottom: 5px; border: 1px solid #4e513523; border-radius: 6px; background: #e3e6d9; }
+.material-sample.oak { background: #dbbc94 url("desk-oak.jpg") center / cover; }
+.material-sample.charcoal { background: #535147; }
+.material-sample.olive { background: #aeb38a; }
+.material-sample.addition { background: #c6d2a2; }
+.material-sample.reserve { background: repeating-linear-gradient(135deg, #eff1e3 0 4px, #c7d3ae 4px 5px); }
+.device .specification { padding: 11px 0; border-block: 1px solid var(--rule); }
+.specification .row { justify-content: flex-start; gap: 10px; }
+.specification .riser-photo { width: 76px; height: 53px; border-radius: 6px; }
+.specification h3 { font-size: 15px; }
+.specification .sub { margin-top: 3px; font-variant-numeric: tabular-nums; }
+.specification-actions { display: flex; justify-content: space-between; column-gap: 10px; flex-wrap: wrap; }
+.specification-actions .btn { min-height: 44px; padding-inline: 0; border-radius: 0; font-size: 12px; }
+/* Photo-led screens */
+.device { --gutter: 20px; position: relative; }
+.device .content { padding-inline: var(--gutter); }
+.photo-screen .appbar {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  border: 0;
+  background: linear-gradient(#211b16e0, #211b169c 68%, #211b1600);
+  color: #fffdf8;
+}
+.photo-screen .appbar .back, .photo-screen .stage { color: inherit; }
+.photo-screen .appbar .app-mark { background: #38332b; color: #fffdf8; }
+.photo-screen .progress { display: none; }
+.device.photo-screen .content { padding-top: 0; }
+.photo-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(340px, 58svh, 455px);
+  margin: 0 calc(-1 * var(--gutter));
+  background: #cfc4b2;
+}
+.photo-scene > img, .compare-image > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 51%; }
+.home-scene::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, #211b16e6); pointer-events: none; }
+.scene-copy { position: absolute; z-index: 1; inset: auto var(--gutter) 22px; color: #fffdf8; }
+.scene-copy .title { font-size: 30px; line-height: 36px; }
+.scene-copy p { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.home-controls { padding-top: 16px; }
+.home-controls .actions { margin-top: 8px; }
+.home-controls .entry { margin-top: 8px; }
+.review-body > .review-navigation { grid-area: 1 / 1; }
+.review-body > .device { grid-area: 1 / 2; }
+.review-body > .review-side { grid-area: 1 / 3; }
+.compare-image { position: absolute; inset: 0; }
+.photo-compare.demo-compare { height: auto; aspect-ratio: 4 / 5; }
+.compare-image .before-image { clip-path: inset(0 calc(100% - var(--before)) 0 0); z-index: 1; }
+.photo-target { display: none; position: absolute; z-index: 2; inset: 38.5% auto auto 16.5%; width: 26%; height: 10.5%; border: 1.5px dashed #fffdf8; border-radius: 8px; box-shadow: 0 0 0 1px #28231e65; pointer-events: none; }
+.compare-image[data-result] .photo-target { display: block; }
+.compare-divider { position: absolute; inset-block: 0; left: var(--before); width: 2px; z-index: 2; background: #fffdf8; pointer-events: none; }
+.compare-divider::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 14px; height: 28px; border-radius: 999px; background: #fffdf8; }
+.compare-image[data-edge] .compare-divider { visibility: hidden; }
+.compare-range { position: absolute; inset: 52px 0 auto; width: 100%; height: calc(100% - 120px); z-index: 3; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare-image:focus-within { outline: 3px solid #eef6c7; outline-offset: -4px; }
+.compare-controls { position: absolute; z-index: 3; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; white-space: nowrap; padding: 4px; border-radius: 999px; background: #2a241ee8; color: #fffdf8; }
+.device .compare-controls .btn { min-height: 44px; border: 0; padding: 8px 14px; border-radius: 999px; font-size: 13px; }
+.compare-controls .btn[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+.scene-label { position: absolute; z-index: 2; left: var(--gutter); bottom: 17px; border-radius: 999px; padding: 6px 10px; color: #fffdf8; background: #2a241ee8; font-size: 12px; }
+.result-panel { position: relative; z-index: 4; margin: -3px calc(-1 * var(--gutter)) 0; padding: 16px var(--gutter) 0; border-radius: 18px 18px 0 0; background: var(--paper); }
+.result-panel .title { font-size: 20px; }
+.result-item { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.result-item img { flex: none; width: 86px; height: 64px; border-radius: 10px; background: var(--warm); }
+.result-item h3 { font-size: 16px; overflow-wrap: anywhere; }
+.result-item p { margin-top: 2px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.result-panel .actions { margin-top: 12px; }
+.result-panel .note { margin-top: 12px; }
+.result-panel .preview-controls { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.board { background: var(--warm); }
+.board-title span, .navlist .num { background: var(--soft); color: var(--green); }
+@media (max-width: 640px) {
+  .review { padding: 0 0 16px; }
+  .review-head { display: none; }
+  .review-body { display: flex; flex-direction: column; gap: 12px; }
+  .review-body > .device { order: -1; border: 0; border-radius: 0; }
+  .review-body > aside { width: min(390px, 100%); padding: 0 12px; }
+  .review-side { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .drawing-card .box.new { transition: none; } }
+/* Measured positions and clearances */
+.editable-floor { overflow:hidden; }
+.editable-floor .box[data-drag-item] { touch-action:none; cursor:grab; font-size:12px; user-select:none; }
+.editable-floor .box[data-drag-item]:active { cursor:grabbing; z-index:4; }
+.editable-floor .box.selected { z-index:3; outline:2px solid #a57329; outline-offset:-3px; }
+.floor .opening-shape { position:absolute; z-index:2; pointer-events:none; border:1px dashed #a26725; background:#e9b05143; }
+.floor .opening-conflict { border-color:#c24529; background:#cf4c3260; }
+.plan-legend .opening-key { background:#f5d9a7; border:1px dashed #a26725; }
+.fit-result { margin:12px 0; font-size:13px; }
+.layout-materials { margin:12px 0; border-top:1px solid var(--rule); }
+.material-row { display:grid; gap:2px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.material-row span,.material-row small { color:var(--muted); overflow-wrap:anywhere; }
+.plan-totals { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:4px 8px; font-size:12px; }
+.plan-totals dd { margin:0; font-weight:650; overflow-wrap:anywhere; }
+.estimate-notes { font-size:12px; }
+.estimate-notes ul { padding-inline-start:18px; margin:0 0 10px; overflow-wrap:anywhere; }
+.adjustment-panel,.position-pad { margin-top:12px; border:1px solid var(--rule); border-radius:12px; }
+.adjustment-panel { padding:12px; }
+.adjustment-panel label,.input-select { display:grid; gap:4px; margin-bottom:6px; font-weight:650; }
+.adjustment-panel select,.input-select select { min-height:44px; max-width:100%; border:1px solid var(--rule); background:var(--white); color:var(--ink); border-radius:10px; padding:4px 8px; font:inherit; }
+.plan-tools { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.plan-tools .btn { font-size:12px; padding-inline:8px; }
+.position-pad { display:block; position:relative; width:min(100%,230px); aspect-ratio:var(--ratio); max-height:170px; overflow:hidden; cursor:crosshair; background:repeating-linear-gradient(0deg,transparent 0 15px,var(--rule) 15px 16px),repeating-linear-gradient(90deg,var(--white) 0 15px,var(--rule) 15px 16px); }
+.position-shape { position:absolute; background:#d4df9a; border:1px solid #4a512f; pointer-events:none; }
+.compare-pair .compare .floor { width:100%; }
+.compare-pair .compare .box { font-size:9px; overflow-wrap:anywhere; }
+.compare-pair .compare .issue { padding:5px; font-size:11px; }
+.compare-pair .estimate-notes summary { min-height:44px; font-size:11px; }
+</style><link rel="stylesheet" href="photo-ui.css"><script src="photo-ui.js"></script></head><body><a class="skip" href="#app">跳到原型内容</a><main id="app" tabindex="-1"></main><input id="photo-picker" type="file" accept="image/*" hidden><input id="list-importer" type="file" accept=".json,application/json" hidden><script src="../miniprogram/lib/layout.js"></script>
+<script>
+const {plan, validate, drawing, styles, caseForm, optionsFor, placementIssues} = window.SmallSpaceLayout;
+const styleOptions = [
+ ['gaming','沉浸电竞','深色设备与理线'],
+ ['minimal','浅色简约','干净白灰与利落收纳'],
+ ['wood','自然原木','木纹桌面与开放层架'],
+ ['industrial','复古工业','黑钢网格与做旧木面'],
+ ['soft','奶油暖居','奶油浅色与圆角物件'],
+ ['green','绿植自然','草木色与靠窗植物']
+];
+const labels=['选择空间','空间照片','实测尺寸','改造偏好','尺寸布局','效果预览','方案对比','改造清单','我的清单'];
+const homePage=1, checklistPage=8, minePage=9;
+const sample=caseForm("corner");
+const deskPhoto=asset('原创桌面示意.png');
+const icons={
+ measure:'<path d="M5 2H2v3m9-3h3v3M2 11v3h3m9-3v3h-3M5 10l5-5m-1 1 2 2m-4 0 2 2"/>',
+ check:'<path d="m3.5 8.5 3 3L13 5"/>',
+ arrow:'<path d="m8 4 4 4-4 4"/>',
+ desk:'<path d="M2 8h12M4 8v6m8-6v6M5 2h6v5H5z"/>',
+ bed:'<path d="M2 4v10m12-1V7H2m0 5h12M4 7V5h3v2"/>',
+ home:'<path d="m2 7 6-5 6 5v6.5H2zM6 13.5V9h4v4.5"/>',
+ mine:'<circle cx="8" cy="5" r="2.3"/><path d="M3.5 13.5v-1a4.5 4.5 0 0 1 9 0v1"/>'
+};
+const icon=name=>'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newForm=zone=>({zone,width:'',depth:'',height:'',front:'0',budget:'100',items:[],maxAdditions:2,openingType:'open'});
+let form=structuredClone(sample), photo='', reference='', style='gaming', selection=0, current=1, useSample=true, saved=false, marked=new Set(), error='';
+const data=new URLSearchParams(location.search);
+const isStatic=data.has('board')||data.has('p');
+let boardRendering=false;
+if (['corner','low','door'].includes(data.get('case'))) {
+ form=caseForm(data.get('case'));
+ style=form.style || 'gaming';
+}
+const zone=()=>form.zone==='desk'?'桌面改造':'床边收纳';
+const savedListKey='smallspace-v2-list';
+let savedLists=readSavedLists(), activeListId=null, openedSavedList=false, resumePage=null;
+let listNotice='';
+const listFileSchema='small-space-list';
+const newListId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const listName=record=>(typeof record.name==='string'&&record.name.trim())||
+ (record.form.zone==='desk'?'桌面改造':'床边收纳');
+
+function validList(record) {
+ return ['desk','bed'].includes(record?.form?.zone) && Array.isArray(record.form.items) &&
+  record.form.items.length<=8 && Object.hasOwn(styles,record.style) && !validate(record.form);
+}
+
+function readSavedLists(){
+ try{
+  const value=JSON.parse(localStorage.getItem(savedListKey));
+  const candidates=Array.isArray(value)?value:value?[{...value,id:'legacy'}]:[];
+  return candidates.filter(record=>{
+   try{return typeof record?.id==='string' && validList(record);}
+   catch{return false;}
+  });
+ }catch{}
+ return [];
+}
+
+function storeLists(next) {
+ localStorage.setItem(savedListKey,JSON.stringify(next));
+ savedLists=next;
+}
+
+function listFile(record) {
+ const name=listName(record).replace(/[<>:"/\\|?*\x00-\x1f]/g,'_');
+ return new File([JSON.stringify({schema:listFileSchema,version:1,project:record},null,2)],
+  '小空间改造 - '+name+'.json',{type:'application/json'});
+}
+
+function downloadList(file) {
+ const url=URL.createObjectURL(file);
+ const link=document.createElement('a');
+ link.href=url;link.download=file.name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function shareList(record) {
+ const file=listFile(record);
+ if(navigator.canShare?.({files:[file]})){
+  try { await navigator.share({title:listName(record),files:[file]});return; }
+  catch(err) { if(err.name==='AbortError')return; }
+ }
+ downloadList(file);
+ listNotice='已导出分享文件。发送给对方后，可在「我的清单」里导入。';
+ if(current===minePage)render();
+}
+
+async function importList(file) {
+ try {
+  if(file.size>1024*1024)throw new Error('清单文件不能超过 1 MB。');
+  const {schema,version,project}=JSON.parse(await file.text());
+  if(schema!==listFileSchema||version!==1||!validList(project))
+   throw new Error('请选择从小空间改造导出的有效清单。');
+  const {form:snapshot,style:styleId,selection,marked,steps,useSample}=project;
+  if(snapshot.poses && (typeof snapshot.poses!=='object'||Array.isArray(snapshot.poses)))
+   throw new Error('清单中的位置记录无效。');
+  const record={id:newListId(),name:typeof project.name==='string'?project.name.trim().slice(0,40):'',
+   form:snapshot,style:styleId,selection,marked,steps,useSample};
+  plan(record.form,record.style,record.selection);
+  storeLists([record,...readSavedLists()]);
+  listNotice='已导入「'+listName(record)+'」。';
+ } catch(err) {
+  listNotice=err instanceof SyntaxError?'无法读取清单，请选择原型导出的 JSON 文件。':
+   (err instanceof DOMException?'无法导入，请检查本机存储权限。':err.message||'无法导入清单。');
+ }
+ if(current===minePage)render();
+}
+
+let comparison='minimal', photoFile=null, referenceFile=null, aiResult='', aiMessage='', aiBusy=false, aiView='ai', revision=0, serverReady=false;
+const opposite=()=>comparison===style?styleOptions.find(x=>x[0]!==style)[0]:comparison;
+const clearAI=()=>{revision++;aiResult='';aiMessage='';aiBusy=false;};
+if (/^https?:$/.test(location.protocol)) fetch('/api/status').then(r=>r.json()).then(v=>{serverReady=Boolean(v.configured);if(current===6)render();}).catch(()=>{});
+
+function photoComparison(before, after, isDemo) {
+ return '<div class="photo-scene photo-compare'+(isDemo?' demo-compare':'')+'"><div class="compare-image" data-edge data-result style="--before:0%">' +
+  '<img src="'+esc(after)+'" alt="'+(isDemo?'预生成示例，桌面左侧新增窄款增高架':'AI 生成的改造效果')+'"><img class="before-image" src="'+esc(before)+'" alt="改造前的空间">' +
+  (isDemo?'<span class="photo-target" aria-hidden="true"></span>':'')+
+  '<span class="compare-divider" aria-hidden="true"></span><input class="compare-range" type="range" min="0" max="100" value="0" aria-label="拖动对比改造前后" aria-valuetext="仅显示方案效果"></div>' +
+  '<div class="compare-controls" role="group" aria-label="选择预览照片"><button class="btn" data-reveal="100" aria-pressed="false">改造前</button><button class="btn" data-reveal="0" aria-pressed="true">方案效果</button></div></div>';
+}
+
+function revealPhoto(range, value) {
+ const edge=value==='100'||value==='0';
+ range.value = value;
+ range.parentElement.style.setProperty('--before', value+'%');
+ range.parentElement.toggleAttribute('data-edge',edge);
+ range.parentElement.toggleAttribute('data-result',value==='0');
+ range.setAttribute('aria-valuetext',value==='100'?'仅显示改造前':value==='0'?'仅显示方案效果':'改造前占 '+value+'%');
+ for(const button of range.closest('.photo-compare').querySelectorAll('[data-reveal]')){
+  button.setAttribute('aria-pressed',String(button.dataset.reveal===value));
+ }
+}
+
+function fileData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('无法读取图片。'));r.readAsDataURL(file);});}
+async function generateAI(){
+ if(aiBusy)return;
+ if(!photo)return;
+ if(!serverReady){aiMessage='生成服务未配置，请启动附带的本地服务后重试。';render();return;}
+ const layout=currentPlan();if(!layout||layout.issues.length)return;
+ const ticket=++revision;aiBusy=true;aiMessage='正在生成效果图，可以先去比较尺寸方案。';render();
+ try{
+  const source=photoFile||(await fetch(photo)).blob();
+  const [spaceImage,referenceImage]=await Promise.all([fileData(await source),referenceFile?fileData(referenceFile):null]);
+  if(ticket!==revision)return;
+  const request={spaceImage,referenceImage,photoRegion:form.photoRegion||null,referenceTags:photoUI.tags(),style:layout.title,space:layout.space,front:layout.front,items:layout.places.filter(v=>v.kind!=='clear').map(({name,width,depth,height,x,y,fixed})=>({name,width,depth,height,x,y,fixed:!!fixed}))};
+  const response=await fetch('/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'生成失败，请重试。');
+  if(ticket===revision){aiResult=data.image;aiMessage='效果图已生成。';}
+ }catch(err){if(ticket===revision)aiMessage=err.message;}
+ finally{if(ticket===revision){aiBusy=false;render();}}
+}
+
+const packing=(s=style,n=selection)=>validate(form)?null:plan(form,s,n);
+const currentPlan=()=>packing();
+const distance=(item)=>[item.width,item.depth,item.height].join(' × ')+' cm';
+const metric=(value,label)=>'<div class="metric"><strong>'+esc(value)+'</strong><small>'+esc(label)+'</small></div>';
+const go=(page,label,primary=true)=>'<button class="btn '+(primary?'primary':'')+'" data-go="'+page+'">'+label+'</button>';
+const action=(name,label,classes='')=>'<button class="btn '+classes+'" data-action="'+name+'">'+label+'</button>';
+const field=(label,key,value,unit='cm',mode='form')=>'<label class="field"><span>'+label+'</span><div><input aria-label="'+label+'" name="'+esc(key)+'" autocomplete="off" inputmode="decimal" data-'+mode+'="'+esc(key)+'" value="'+esc(value)+'" placeholder="填写…"><small>'+unit+'</small></div></label>';
+const measureMark=() => '<span class="app-mark">'+icon('measure')+'</span>';
+const reserveStart=()=>{
+ const proportion=Number(form.front)/Number(form.depth);
+ return (Number.isFinite(proportion)&&proportion>0&&proportion<1?(1-proportion)*100:100)+'%';
+};
+const ruler=()=>'<div class="measure-visual" style="--reserve-start:'+reserveStart()+'" role="img" aria-label="量法示意：沿区域边缘测量宽和深，前侧阴影表示要留空的位置"><div class="gridplane"></div><span class="measure-width"><b data-ruler="width">'+(Number(form.width)?esc(form.width)+' cm':'宽')+'</b></span><span class="measure-depth"><b data-ruler="depth">'+(Number(form.depth)?esc(form.depth)+' cm':'深')+'</b></span><span class="measure-square" aria-hidden="true">'+icon('measure')+'</span></div>';
+const head=(title,lead='')=>'<h2 class="title">'+title+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'');
+const line=(name,desc,id,mode='')=>'<button class="entry" data-start="'+id+'" '+(mode?'data-mode="'+mode+'"':'')+'><span class="ico">'+icon(id)+'</span><span><strong>'+name+'</strong><small>'+desc+'</small></span><span class="arrow">'+icon('arrow')+'</span></button>';
+function floor(result, showRulers = false, editable = false) {
+ if (!result) return '';
+ const ratio = result.space.width / result.space.depth;
+ const width = Math.min(100, 55 * ratio);
+ const footprints = drawing(result).filter(item => !item.hidden).map(item => {
+  const label = item.kind === 'clear' ? item.name + ' ' + result.front + ' cm' : item.name;
+  const canMove=editable && item.kind!=='clear' && !item.fixed;
+  const selected=canMove && item.id===selectedPlanItem;
+  const props='class="box '+esc(item.kind)+(selected?' selected':'')+'" style="'+item.css+'" title="'+esc(label)+'"';
+  return canMove
+   ? '<button '+props+' data-drag-item="'+esc(item.id)+'" aria-pressed="'+selected+'"><span>'+esc(label)+'</span></button>'
+   : '<div '+props+'><span>'+esc(label)+'</span></div>';
+ }).join('');
+ const openings=(result.openings||[]).map(opening=>
+  '<div class="opening-shape'+(opening.conflict?' opening-conflict':'')+'" style="'+opening.css+'" title="'+esc(opening.label)+'" aria-label="'+esc(opening.label)+'"></div>').join('');
+ const map='<div class="floor'+(editable?' editable-floor':'')+'" style="--ratio:'+ratio+';--w:'+width+'%">'+footprints+openings+'</div>';
+ if(!showRulers)return '<div class="floor-wrap">'+map+'</div>';
+ const {width:widthCm,depth}=result.space;
+ return '<div class="draft-outline" style="--w:'+width+'%"><div class="width-ruler"><span>'+widthCm+' cm</span></div>'+
+  '<div class="draft-face"><div class="depth-ruler"><span>'+depth+' cm</span></div>'+map+'</div></div>';
+}
+
+let selectedPlanItem='';
+let planDrag=null;
+
+function capacitySummary(result) {
+ const {books,clothes,unknownItems,estimatedItems}=result.capacity;
+ const estimates=[books>0&&'书约 '+books+' 本',clothes>0&&'衣物约 '+clothes+' 件'].filter(Boolean);
+ if(!estimatedItems)return unknownItems?'内尺寸待复量':'—';
+ return (estimates.join(' 或 ')||'约 0 件')+(unknownItems?'（部分待复量）':'');
+}
+
+function capacityDetails(result) {
+ const assumptions=result.capacity.assumptions;
+ return assumptions.length?'<details class="estimate-notes"><summary>查看容量估算依据</summary><ul>'+assumptions.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul></details>':'';
+}
+
+function priceLabel(result) {
+ const unknown=result.additions.some(item=>item.price==null);
+ if(!result.additions.length)return '¥0';
+ if(!unknown)return '¥'+result.price;
+ return result.price?'已知 ¥'+result.price+'，另有待核价':'价格待核';
+}
+
+function editableItems(result) {
+ return result.places.filter(item=>item.kind!=='clear'&&!item.fixed);
+}
+
+function adjustmentPanel(result) {
+ const items=editableItems(result);
+ if(!items.length)return '';
+ const item=items.find(item=>item.id===selectedPlanItem)||items[0];
+ return '<div class="adjustment-panel"><label>调整物件<select id="plan-item">'+
+  items.map(row=>'<option value="'+esc(row.id)+'"'+(row.id===item.id?' selected':'')+'>'+esc(row.name)+'</option>').join('')+
+  '</select></label><p class="sub">拖动物件，或用方向键每次移动 1 cm。</p>'+
+  '<div class="plan-tools">'+[['left','向左'],['up','向后'],['down','向前'],['right','向右'],['turn','旋转 90°']].map(([dir,label])=>
+    '<button class="btn" data-move-item="'+esc(item.id)+'" data-move="'+dir+'">'+label+'</button>').join('')+
+  '<button class="btn text" data-action="reset-pose">恢复自动摆放</button></div></div>';
+}
+
+function layoutPanel(result) {
+ const hasIssues=result.issues.length>0;
+ const {addition,additions,clearance}=result;
+ const canEdit=!isStatic&&!boardRendering;
+ const status='<p class="plan-status '+(hasIssues?'problem':'')+'">'+(hasIssues?'布局有冲突':addition?'物件可以摆下':'可保留当前布局')+'</p>';
+ const legend='<div class="plan-legend"><span><i aria-hidden="true"></i>已有物品</span>'+
+  (additions.length?'<span><i class="added" aria-hidden="true"></i>新增物品</span>':'')+
+  (result.front?'<span><i class="reserved" aria-hidden="true"></i>'+(form.zone==='desk'?'书写区':'通行区')+' '+result.front+' cm</span>':'')+
+  (result.openings.length?'<span><i class="opening-key" aria-hidden="true"></i>活动范围</span>':'')+'</div>';
+ const clearanceLabel=clearance?'<p class="fit-result"><strong>增高架／主件余量</strong>　'+
+  [['宽','width'],['深','depth'],['高','height']].map(([label,key])=>label+' '+clearance[key]+' cm').join(' · ')+'</p>':'';
+ const materials=additions.map(item=>'<div class="material-row"><strong>'+esc(item.name)+'</strong><span>'+distance(item)+' · '+(item.price==null?'待核价':'¥'+item.price)+'</span>'+
+  '<small>'+esc(item.source||'规格录入')+'</small>'+
+  (item.sourceUrl?'<div class="material-links"><a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noreferrer">产品规格</a> · <a href="'+esc(item.priceUrl)+'" target="_blank" rel="noreferrer">参考售价</a></div>':'')+'</div>').join('');
+ const total='<dl class="plan-totals"><dt>开支</dt><dd>'+esc(priceLabel(result))+'</dd><dt>收纳估算</dt><dd>'+esc(capacitySummary(result))+'</dd><dt>可继续摆放</dt><dd>'+(result.usableFree==null?'—':result.usableFree+' cm²')+'</dd></dl>';
+ return head('尺寸布局')+status+'<p class="sub">'+esc(result.title)+' · 净高 '+result.space.height+' cm</p>'+
+  '<div class="drawing-card" data-plan-drawing>'+floor(result,true,canEdit)+'</div>'+
+  (canEdit?'<p class="drag-feedback" role="status" hidden></p>':'')+legend+
+  (hasIssues?'<div class="issue" role="alert">'+result.issues.map(issue=>'<p>'+esc(issue)+'</p>').join('')+'</div>':'')+
+  clearanceLabel+(result.warnings||[]).map(note=>'<p class="note">'+esc(note)+'</p>').join('')+
+  (materials?'<div class="layout-materials">'+materials+'</div>':'<p class="caption">当前条件下没有推荐的新增物件。</p>')+
+  total+capacityDetails(result)+(canEdit?adjustmentPanel(result):'')+
+  (error?'<p class="note" role="status">'+esc(error)+'</p>':'')+
+  '<div class="actions">'+(hasIssues?action('alternate','试更换规格','primary'):go(7,'比较方案'))+'</div>'+
+  '<div class="plan-secondary">'+go(3,'调整尺寸',false)+(hasIssues?'':go(6,'效果预览',false)+action('alternate','更换规格','text'))+'</div>';
+}
+
+function fixedPositionEditor(item, index) {
+ const width=Number(form.width);
+ const depth=Number(form.depth);
+ const ready=width>0 && depth>0 && Number(item.width)>0 && Number(item.depth)>0;
+ const position=ready
+  ? '<button class="position-pad" data-place-object="'+index+'" style="--ratio:'+width/depth+'" aria-label="在图中定位 '+esc(item.name||'物品')+'">'+
+    '<span aria-hidden="true" class="position-shape" style="left:'+Math.min(100,Math.max(0,Number(item.x||0)/width*100))+'%;top:'+Math.min(100,Math.max(0,Number(item.y||0)/depth*100))+'%;width:'+Math.min(100,Number(item.width)/width*100)+'%;height:'+Math.min(100,Number(item.depth)/depth*100)+'%"></span></button>'+
+    '<p class="caption">点图设定物件左后角。上边为后侧，左上角是起点。</p>'
+  : '<p class="caption">填好区域和物件的宽、深，即可在图中定位。</p>';
+ return position+'<div class="sizegrid">'+field('距左边',index+'.x',item.x,'cm','item')+field('距后边',index+'.y',item.y,'cm','item')+'</div>';
+}
+
+function objects() {
+ return '<div class="objects">'+form.items.map((item,index)=>
+  '<details class="object" data-object-index="'+index+'"><summary><strong>'+esc(item.name||'未命名物品')+'</strong>'+
+  '<span class="sub">'+esc(distance(item))+(item.fixed?' · 固定':'')+'</span></summary><div class="object-edit">'+
+  '<label class="field"><span>物品名称</span><div><input data-item="'+index+'.name" value="'+esc(item.name)+'"></div></label>'+
+  '<div class="sizegrid tri object-fields">'+[['宽','width'],['深','depth'],['高','height']].map(([name,key])=>field(name,index+'.'+key,item[key],'cm','item')).join('')+'</div>'+
+  '<div class="object-actions"><label><input type="checkbox" data-fixed="'+index+'" '+(item.fixed?'checked':'')+'> 固定位置</label>'+
+  '<button data-remove="'+index+'">移除</button></div>'+(item.fixed?fixedPositionEditor(item,index):'')+'</div></details>'
+ ).join('')+'</div>';
+}
+
+function dimensionsPanel() {
+ const frontLabel=form.zone==='desk'?'前方书写留空':'前方通行留空';
+ const openingFields=form.zone==='bed'
+  ? '<h3 class="section">床边柜活动范围</h3><label class="input-select">开合方式<select data-setting="openingType">'+
+    [['door','平开门'],['drawer','抽屉'],['open','开放式']].map(([key,label])=>
+      '<option value="'+key+'"'+((form.openingType||'open')===key?' selected':'')+'>'+label+'</option>').join('')+
+    '</select></label>'+(!form.openingType||form.openingType==='open'?'':field(form.openingType==='drawer'?'抽屉最大拉出深度':'柜门开启半径','openingDepth',form.openingDepth??''))+
+    '<p class="caption">通行留空低于 60 cm 会提示复核。60 cm 是工作稿讨论值。</p>'
+  : '';
+ return head('录入实测尺寸','沿区域边缘量宽和深，净高量到上方最近的遮挡物。')+ruler()+
+  '<div class="sizegrid">'+[['可用宽度','width'],['可用深度','depth'],['可用净高','height'],[frontLabel,'front']].map(([name,key])=>field(name,key,form[key])).join('')+'</div>'+
+  openingFields+'<h3 class="section">需要保留的物品</h3>'+objects()+action('add','＋ 添加物品或固定占位','text')+
+  (error?'<p class="issue" role="alert">'+esc(error)+'</p>':'')+'<div class="actions">'+go(4,'选择改造偏好')+'</div>';
+}
+
+function comparePanel(result) {
+ const comparisonIndex=['corner','low'].includes(form.caseId)&&result.addition?.sku==='corner-shelf'?1:0;
+ const alternatives=[result,packing(opposite(),comparisonIndex)];
+ const cards=alternatives.map((candidate,index)=>{
+  const {issues,additions,usableFree}=candidate;
+  const remaining=usableFree==null?'—':usableFree+' cm²';
+  return '<article class="compare" data-compare-theme="'+esc(candidate.style)+'">'+
+   '<h3>'+esc(candidate.title)+'</h3>'+floor(candidate)+
+   '<dl class="plan-totals"><dt>开支</dt><dd>'+esc(priceLabel(candidate))+'</dd><dt>预计收纳</dt><dd>'+esc(capacitySummary(candidate))+'</dd>'+
+   '<dt>可继续摆放</dt><dd>'+remaining+'</dd></dl>'+
+   '<p class="compare-line">'+esc(additions.map(item=>item.name).join('、')||'保留已有物品')+'</p>'+
+   (issues.length?'<p class="issue">'+esc(issues.join(' '))+'</p>':'')+
+   capacityDetails(candidate)+
+   '<button class="btn '+(index?'':'primary')+'" data-select="'+esc(candidate.style)+'" data-preference="'+(index?comparisonIndex:selection)+'" '+(issues.length?'disabled':'')+'>'+
+   (index?'采用对比方案':'采用当前方案')+'</button></article>';
+ }).join('');
+ return head('比较两种方案',result.space.width+' × '+result.space.depth+' cm · 前沿预留 '+result.front+' cm · 预算 ¥'+esc(form.budget))+
+  '<label class="input-select">对比风格<select id="comparison">'+styleOptions.filter(([id])=>id!==style).map(([id,name])=>
+   '<option value="'+id+'"'+(id===opposite()?' selected':'')+'>'+name+'</option>').join('')+'</select></label><div class="compare-pair">'+cards+'</div>';
+}
+
+function checklistPanel(result){
+ if(result.issues.length)return head('先调整布局','解决尺寸和占位冲突后，即可生成清单。')+'<div class="actions">'+go(5,'查看布局问题')+'</div>';
+ const list=result.steps.map((s,i)=>'<li><label><input type="checkbox" data-check="'+i+'" '+(marked.has(i)?'checked':'')+'><span>'+esc(s)+'</span></label></li>').join('');
+ return head('改造清单',result.title+' · '+result.space.width+' × '+result.space.depth+' cm')+
+  '<div class="checkmark-area"><span class="ico">'+icon('check')+'</span><strong data-count>'+marked.size+' / '+result.steps.length+' 项完成</strong><span class="check-progress" aria-hidden="true">'+result.steps.map((_,i)=>'<i class="'+(i<marked.size?'done':'')+'"></i>').join('')+'</span></div>'+
+  '<ol class="checklist">'+list+'</ol>'+
+  (error?'<p class="issue" role="alert">'+esc(error)+'</p>':'')+
+  (saved?'<p class="saved-confirmation" role="status">清单已保存在「我的」。</p><div class="actions">'+go(minePage,'返回我的清单')+'</div>':
+   '<div class="actions">'+action('save','保存清单','primary')+'</div>');
+}
+
+function minePanel(){
+ const title=head('我的清单','重新打开已保存的方案，或导入其他设备导出的清单。')+
+  '<div class="list-toolbar"><button class="btn" data-action="import-list">导入清单</button></div>'+
+  '<p class="list-notice" role="status" '+(listNotice?'':'hidden')+'>'+esc(listNotice)+'</p>';
+ if(!savedLists.length)return title+'<div class="mine-empty"><h3>还没有保存的清单</h3><p>完成一次改造并保存后，就能在这里重新打开。</p><div class="actions">'+go(homePage,'去首页开始改造')+'</div></div>';
+ return title+'<div class="mine-list">'+savedLists.map(record=>{
+  const id=esc(record.id), name=esc(listName(record));
+  const dimensions=esc(record.form.width)+' × '+esc(record.form.depth)+' cm';
+  return '<article class="saved-list"><button class="entry" data-list="'+id+'"><span><strong>'+name+'</strong><small>'+
+   esc(styles[record.style])+' · '+dimensions+'</small></span><span class="arrow">'+icon('arrow')+'</span></button>'+
+   '<details class="list-management"><summary aria-label="管理 '+name+'">管理清单</summary>'+
+   '<form data-rename-list="'+id+'"><label>清单名称<input name="name" required maxlength="40" value="'+name+'"></label>'+
+   '<button class="btn" type="submit">保存名称</button></form><div class="list-actions">'+
+   [['export','导出'],['share','分享'],['delete','删除']].map(([command,label])=>
+    '<button class="btn" data-list-command="'+command+'" data-id="'+id+'">'+label+'</button>').join('')+
+   '</div></details></article>';
+ }).join('')+'</div>';
+}
+
+function bottomNav(n){
+ const onMine=n===minePage||(n===checklistPage&&openedSavedList);
+ return '<nav class="app-tabs" aria-label="底部导航">'+[[homePage,'home','首页',n===homePage],[minePage,'mine','我的',onMine]].map(([page,symbol,title,active])=>
+  '<button class="app-tab" data-tab="'+page+'" '+(active?'aria-current="page"':'')+'>'+icon(symbol)+'<span>'+title+'</span></button>'
+ ).join('')+'</nav>';
+}
+
+function renderScreen(n){
+ if(n===minePage)return minePanel();
+ const result=n>=5?currentPlan():null;
+ const item=result?.addition;
+ if(n>=5&&!result){
+  const dimensions=validate(form,false);
+  return head('补全改造条件',esc(dimensions||validate(form)))+'<div class="actions">'+(dimensions?go(3,'修改实测尺寸'):go(4,'修改预算'))+'</div>';
+ }
+ switch(n){
+ case 1:return photoUI.home();
+ case 2:return photoUI.photoPanel();
+ case 3:return dimensionsPanel();
+ case 4:return photoUI.preferences();
+ case 5:return layoutPanel(result,item);
+ case 6:return photoUI.preview(result);
+ case 7:return comparePanel(result);
+ case 8:return checklistPanel(result);
+ }
+}
+function device(n){
+ const stage=[0,0,1,2,3,4,4,5,6][n];
+ const flow=n>homePage&&n<minePage;
+ const previous=n===7?5:n===checklistPage&&openedSavedList?minePage:n-1;
+ const photoScreen=n===homePage||(n===6&&!validate(form));
+ return '<section class="device'+(n>=checklistPage?' library-screen':'')+(photoScreen?' photo-screen':'')+'" data-page="'+n+'" aria-label="'+labels[n-1]+'"><header class="appbar">'+(flow?'<button class="back" data-go="'+previous+'">‹ 返回</button>':'<span></span>')+'<span class="brandline">'+measureMark()+'小空间改造</span><span class="stage">'+(n===6?'可选预览':flow?zone()+' · '+stage+'/6':'')+'</span></header><div class="progress" aria-hidden="true"><i style="width:'+(stage/6*100)+'%"></i></div><div class="content" tabindex="0" role="region" aria-label="'+labels[n-1]+'内容">'+renderScreen(n)+'</div>'+bottomNav(n)+'</section>';
+}
+function liveAside(){
+ if(current===minePage)return '';
+ const result=currentPlan();
+ return result?'<aside class="review-side" aria-label="当前俯视布局"><div class="side-title">当前方案俯视图</div>'+floor(result)+'<p>'+result.space.width+' × '+result.space.depth+' cm · '+esc(result.title)+'</p></aside>':'';
+}
+function boardMarkup(second) {
+ const title=second?'从布局到改造清单':'从照片到改造偏好';
+ const subtitle=second?'对照实测净空、收纳量和估算费用选择方案。':'用一处可测量的空间开始，先记录尺寸，再决定风格。';
+ boardRendering=true;
+ try {
+  return '<section class="board"><header class="board-head"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><span class="board-tag">小空间改造 · 原型 V4</span><button class="btn board-print" data-print>打印 A3 展板</button></header><div class="board-grid">'+
+   Array.from({length:4},(_,i)=>i+(second?5:1)).map(n=>'<section class="board-cell"><h2 class="board-title"><span>P0'+n+'</span>'+labels[n-1]+'</h2>'+device(n)+'</section>').join('')+
+   '</div><p class="board-caption">验收尺寸见 V0.1 工作稿。场景图片为项目生成的演示素材。</p></section>';
+ } finally { boardRendering=false; }
+}
+
+function render(){
+ const app=document.querySelector('#app');
+ const scrollTop=app.querySelector('.device[data-page="'+current+'"] .content')?.scrollTop||0;
+ if(data.has('board')){
+   const board=data.get('board');
+   app.innerHTML=board==='all'?boardMarkup(false)+boardMarkup(true):boardMarkup(board==='2');
+ }else if(data.has('p')){
+   app.className='single';
+   app.innerHTML=device(Math.max(1,Math.min(minePage,Number(data.get('p'))||1)));
+ }else{
+   app.innerHTML='<div class="review"><header class="review-head"><div><div class="brandline"><span class="wordmark-badge">'+icon('measure')+'</span><h1>小空间改造</h1></div><p>原型 V4 · 实景试摆</p></div></header><div class="review-body">'+device(current)+'<aside class="review-navigation"><nav class="navlist" aria-label="原型页面">'+labels.map((label,i)=>'<button data-jump="'+(i+1)+'" aria-current="'+(current===i+1?'step':'false')+'"><span class="num">P0'+(i+1)+'</span>'+label+'</button>').join('')+'</nav><p class="project-note"><a href="?board=all">打印两张 A3 展板</a><br><a href="?board=1">A3 展板 P01–P04</a><br><a href="?board=2">A3 展板 P05–P08</a></p></aside>'+liveAside()+'</div></div>';
+   app.querySelector('.device .content').scrollTop=scrollTop;
+ }
+}
+window.addEventListener('beforeprint',()=>{
+ if(data.has('board')||document.querySelector('#print-boards'))return;
+ const boards=document.createElement('div');
+ boards.id='print-boards';
+ const originalForm=form, originalStyle=style, originalSelection=selection;
+ if(validate(form)){form=caseForm('corner');style=form.style;selection=0;}
+ try { boards.innerHTML=boardMarkup(false)+boardMarkup(true); }
+ finally { form=originalForm;style=originalStyle;selection=originalSelection; }
+ document.body.append(boards);
+});
+window.addEventListener('afterprint',()=>document.querySelector('#print-boards')?.remove());
+function openPage(n){
+ current=n;error='';render();
+ const device=document.querySelector('.device');
+ const title=device.querySelector('.title');
+ title.tabIndex=-1;
+ title.focus({preventScroll:true});
+ device.scrollIntoView({block:'nearest'});
+}
+function resetSelectionProgress(){
+ marked.clear();saved=false;
+}
+
+function releasePhotos(){
+ if(photoFile)URL.revokeObjectURL(photo);
+ if(referenceFile)URL.revokeObjectURL(reference);
+ photoFile=null;referenceFile=null;reference='';
+}
+
+function start(zone, exampleId) {
+ releasePhotos();
+ openedSavedList=false;
+ activeListId=null;
+ resumePage=null;
+ useSample=Boolean(exampleId);
+ form=exampleId?caseForm(exampleId):newForm(zone);
+ photo='';
+ comparison='minimal';
+ aiView='ai';
+ style=form.style||'gaming';
+ selection=0;
+ selectedPlanItem='';
+ clearAI();
+ resetSelectionProgress();
+ openPage(exampleId?5:2);
+}
+
+function reopenList(id) {
+ const savedList=savedLists.find(record=>record.id===id);
+ if(!savedList)return;
+ activeListId=id;
+ resumePage=null;
+ releasePhotos();
+ clearAI();
+ form=structuredClone(savedList.form);
+ if(form.maxAdditions==null)form.maxAdditions=1;
+ form.openingType||='open';
+ style=savedList.style;
+ selection=Number.isInteger(savedList.selection)&&savedList.selection>=0?savedList.selection:0;
+ useSample=savedList.useSample===true;
+ photo=useSample&&!form.caseId?deskPhoto:'';
+ const steps=currentPlan().steps;
+ const previous=Array.isArray(savedList.marked)?savedList.marked:[];
+ marked=new Set(previous.filter(index=>Number.isInteger(index)&&index>=0&&index<steps.length&&
+   (!savedList.steps||savedList.steps[index]===steps[index])));
+ selectedPlanItem='';
+ aiView='ai';
+ comparison='minimal';
+ saved=true;
+ openedSavedList=true;
+ openPage(8);
+}
+
+const moveDelta={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+const planArrowKeys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+
+function planItem(id) {
+ return currentPlan()?.places.find(item=>item.id===id && item.kind!=='clear' && !item.fixed);
+}
+
+function updatePose(item, x, y, rotation) {
+ selectedPlanItem=item.id;
+ form.poses??={};
+ form.poses[style]??={};
+ form.poses[style][item.id]={x:Math.round(x*10)/10,y:Math.round(y*10)/10,rotation};
+ clearAI();
+ resetSelectionProgress();
+ error='';
+ render();
+}
+
+function moveItem(id, direction) {
+ const item=planItem(id);
+ if(!item)return;
+ const [dx,dy]=moveDelta[direction]||[0,0];
+ const rotation=item.rotation??(item.rotated?90:0);
+ updatePose(item,item.x+dx,item.y+dy,(rotation+(direction==='turn'?90:0))%360);
+}
+
+function placeFixed(button, event) {
+ if(event.detail===0){button.closest('.object').querySelector('[data-item$=".x"]').focus();return;}
+ const index=Number(button.dataset.placeObject);
+ const item=form.items[index];
+ const bounds=button.getBoundingClientRect();
+ const width=Number(form.width);
+ const depth=Number(form.depth);
+ item.x=String(Math.round(Math.max(0,Math.min(width-Number(item.width),(event.clientX-bounds.left)/bounds.width*width))*10)/10);
+ item.y=String(Math.round(Math.max(0,Math.min(depth-Number(item.depth),(event.clientY-bounds.top)/bounds.height*depth))*10)/10);
+ clearAI();
+ resetSelectionProgress();
+ render();
+ const details=document.querySelector('[data-object-index="'+index+'"]');
+ details.open=true;
+ details.querySelector('[data-place-object]').focus({preventScroll:true});
+}
+
+document.addEventListener('pointerdown',event=>{
+ const button=event.target.closest('[data-drag-item]');
+ if(!button||event.button!==0||!event.isPrimary)return;
+ const layout=currentPlan();
+ const item=layout?.places.find(item=>item.id===button.dataset.dragItem);
+ if(!item)return;
+ const floor=button.closest('.editable-floor');
+ const rect=floor.getBoundingClientRect();
+ const feedback=button.closest('.content').querySelector('.drag-feedback');
+ planDrag={item,button,layout,rect,feedback,pointer:event.pointerId,startX:event.clientX,startY:event.clientY};
+ floor.setPointerCapture(event.pointerId);
+});
+
+function dragPosition(drag,event) {
+ const dx=event.clientX-drag.startX, dy=event.clientY-drag.startY;
+ const {width,depth}=drag.layout.space;
+ return {dx,dy,x:drag.item.x+dx/drag.rect.width*width,y:drag.item.y+dy/drag.rect.height*depth};
+}
+
+document.addEventListener('pointermove',event=>{
+ if(!planDrag||event.pointerId!==planDrag.pointer)return;
+ const {button,layout,item,feedback}=planDrag;
+ const {dx,dy,x,y}=dragPosition(planDrag,event);
+ const problems=placementIssues(layout,item,x,y);
+ button.style.translate=dx+'px '+dy+'px';
+ button.classList.toggle('dragging',true);
+ button.classList.toggle('drag-conflict',problems.length>0);
+ const message=problems[0]||'';
+ if(feedback.textContent!==message)feedback.textContent=message;
+ feedback.hidden=!message;
+});
+
+function cancelPlanDrag(event) {
+ if(!planDrag||event.pointerId!==planDrag.pointer)return;
+ planDrag.button.style.translate='';
+ planDrag.button.classList.remove('dragging','drag-conflict');
+ planDrag.feedback.hidden=true;
+ planDrag=null;
+}
+document.addEventListener('pointercancel',cancelPlanDrag);
+document.addEventListener('lostpointercapture',cancelPlanDrag);
+
+document.addEventListener('pointerup',event=>{
+ if(!planDrag||event.pointerId!==planDrag.pointer)return;
+ const {item}=planDrag;
+ const {dx,dy,x,y}=dragPosition(planDrag,event);
+ planDrag=null;
+ if(Math.hypot(dx,dy)<3){
+  selectedPlanItem=item.id;
+  render();
+  document.querySelector('#plan-item')?.focus({preventScroll:true});
+  return;
+ }
+ updatePose(item,x,y,item.rotation??(item.rotated?90:0));
+});
+
+document.addEventListener('keydown',event=>{
+ const button=event.target.closest('[data-drag-item]');
+ const direction=planArrowKeys[event.key];
+ if(!button||!direction)return;
+ event.preventDefault();
+ moveItem(button.dataset.dragItem,direction);
+ document.querySelector('[data-drag-item].selected')?.focus({preventScroll:true});
+});
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.print!==undefined){window.print();return;}
+ if(d.reveal!==undefined){revealPhoto(b.closest('.photo-compare').querySelector('.compare-range'),d.reveal);return;}
+ if(d.locate!==undefined){
+  const active=b.closest('.content').querySelector('[data-plan-drawing]').classList.toggle('locating');
+  b.setAttribute('aria-pressed',String(active));
+  b.textContent=active?'取消定位':'在图中定位';
+  return;
+ }
+ if(isStatic)return;
+ if(d.case){start(d.case==='door'?'bed':'desk',d.case);return;}
+ if(d.placeObject!==undefined){placeFixed(b,e);return;}
+ if(d.dragItem){selectedPlanItem=d.dragItem;render();document.querySelector('#plan-item')?.focus({preventScroll:true});return;}
+ if(d.moveItem){
+  moveItem(d.moveItem,d.move);
+  document.querySelector('[data-move="'+d.move+'"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(d.action==='reset-pose'){
+  if(form.poses)delete form.poses[style];
+  selectedPlanItem='';
+  clearAI();resetSelectionProgress();error='';render();
+  document.querySelector('#plan-item')?.focus({preventScroll:true});
+  return;
+ }
+ if(d.tab){
+  if(current>homePage&&current<minePage&&!saved)resumePage=current;
+  openPage(+d.tab);return;
+ }
+ if(d.list){reopenList(d.list);return;}
+ if(d.action==='import-list'){document.querySelector('#list-importer').click();return;}
+ if(d.listCommand){
+  const record=readSavedLists().find(item=>item.id===d.id);
+  if(!record)return;
+  if(d.listCommand==='share'){shareList(record);return;}
+  if(d.listCommand==='export'){downloadList(listFile(record));return;}
+  if(d.listCommand==='delete'&&confirm('删除「'+listName(record)+'」？')){
+   try {
+    storeLists(readSavedLists().filter(item=>item.id!==d.id));
+    if(activeListId===d.id){activeListId=null;saved=false;openedSavedList=false;}
+    listNotice='已删除「'+listName(record)+'」。';
+   }catch{listNotice='删除失败，请检查本机存储权限。';}
+   render();
+  }
+  return;
+ }
+ if(d.jump){openPage(+d.jump);return}
+ if(d.go){
+   const target=+d.go;
+   if((current===3&&target===4)||(current===4&&target===5)){
+    error=validate(form,current===4);
+    if(error){
+     render();
+     const notice=document.querySelector('.device [role="alert"]');
+     notice.tabIndex=-1;
+     notice.focus();
+     return;
+    }
+   }
+   openPage(target);return;
+ }
+ if(d.start){start(d.start,false);return}
+ if(d.style){if(style!==d.style){style=d.style;selection=0;clearAI();resetSelectionProgress();render();}return} if(d.action==='generate'){generateAI();return} if(d.action==='ai-view'||d.action==='ar-view'){aiView=d.action==='ai-view'?'ai':'ar';render();return}
+ if(d.select){
+  const preference=Number(d.preference||0);
+  if(style!==d.select||selection!==preference){
+   style=d.select;selection=preference;clearAI();resetSelectionProgress();
+  }
+  openedSavedList=false;openPage(8);return;
+ }
+ if(d.remove!==undefined){form.items.splice(+d.remove,1);clearAI();resetSelectionProgress();render();return}
+ if(d.action==='sample'){start('desk','corner');return}
+ if(d.action==='resume'&&resumePage){const page=resumePage;resumePage=null;openPage(page);return;}
+ if(d.action==='add'){
+  if(form.items.length>=8){error='当前区域最多录入 8 件物品。';render();return}
+  form.items.push({id:'item'+Date.now(),name:'',width:'',depth:'',height:'',x:'0',y:'0',fixed:false});clearAI();resetSelectionProgress();
+  render();document.querySelector('.object:last-child').open=true;document.querySelector('.object:last-child input').focus();return;
+ }
+ if(d.action==='alternate'){
+  const old=currentPlan()?.addition;
+  const count=optionsFor(form,style).length;
+  const trial=structuredClone(form);
+  if(old&&trial.poses?.[style])delete trial.poses[style][old.id];
+  for(let i=1;i<count;i++){
+   const next=(selection+i)%count;
+   const candidate=plan(trial,style,next);
+   if(candidate.addition && !candidate.issues.length && candidate.addition.sku!==old?.sku){
+    form=trial;selection=next;selectedPlanItem='';clearAI();resetSelectionProgress();error='';render();return;
+   }
+  }
+  error='当前尺寸和预算内已显示可用规格。';render();return;
+ }
+ if(d.action==='photo'||d.action==='reference'){
+  const picker=document.querySelector('#photo-picker');picker.dataset.target=d.action;picker.click();return;
+ }
+ if(d.action==='save'){
+  const value=currentPlan();
+  if(!value||value.issues.length)return;
+  const id=activeListId||newListId();
+  const existing=readSavedLists();
+  const record={id,name:existing.find(entry=>entry.id===id)?.name||'',form:structuredClone(form),style,
+   selection,marked:[...marked],steps:value.steps,useSample};
+  try{
+   storeLists([record,...existing.filter(entry=>entry.id!==id)]);
+   activeListId=id;saved=true;openedSavedList=true;resumePage=null;error='';
+  }catch{saved=false;error='保存失败。请检查浏览器存储权限后重试。';}
+  render();
+  document.querySelector(saved?'.device [data-go="9"]':'.device [data-action="save"]')?.focus({preventScroll:true});
+ }
+});
+document.addEventListener('submit',event=>{
+ const target=event.target;
+ const id=target.dataset.renameList;
+ if(!id||isStatic)return;
+ event.preventDefault();
+ const name=new FormData(target).get('name').trim();
+ if(!name){target.elements.name.value='';target.reportValidity();return;}
+ try {
+  storeLists(readSavedLists().map(record=>record.id===id?{...record,name}:record));
+  listNotice='清单已改名为「'+name+'」。';
+ }catch{listNotice='改名失败，请检查本机存储权限。';}
+ render();
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.classList.contains('compare-range'))revealPhoto(el,el.value);
+ if(el.dataset.form){
+  form[el.dataset.form]=el.value;clearAI();resetSelectionProgress();error='';
+  const rulerValue=document.querySelector('[data-ruler="'+el.dataset.form+'"]');
+  if(rulerValue)rulerValue.textContent=Number(el.value)?el.value+' cm':el.dataset.form==='width'?'宽':'深';
+  if(['front','depth'].includes(el.dataset.form))document.querySelector('.measure-visual')?.style.setProperty('--reserve-start',reserveStart());
+ }
+ if(el.dataset.item){const [i,k]=el.dataset.item.split('.');form.items[+i][k]=el.value;clearAI();resetSelectionProgress();error=''}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='list-importer'){const file=el.files[0];el.value='';if(file)importList(file);return;}
+ if(el.id==='plan-item'){selectedPlanItem=el.value;render();document.querySelector('#plan-item')?.focus({preventScroll:true});return;}
+ if(el.dataset.setting){
+  const key=el.dataset.setting;
+  form[key]=key==='maxAdditions'?Number(el.value):el.value;
+  clearAI();resetSelectionProgress();error='';render();
+  document.querySelector('[data-setting="'+key+'"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(el.dataset.item&&current===3&&el.closest('.object')?.querySelector('[data-fixed]')?.checked){
+  const [index]=el.dataset.item.split('.');
+  const open=el.closest('.object-edit').querySelector('.position-pad');
+  if(open){
+   const item=form.items[Number(index)];
+   const shape=open.querySelector('.position-shape');
+   const dimensions=[Number(form.width),Number(form.depth)];
+   for(const [key,value] of Object.entries({left:item.x/dimensions[0],top:item.y/dimensions[1],width:item.width/dimensions[0],height:item.depth/dimensions[1]})){
+    if(Number.isFinite(value))shape.style[key]=Math.max(0,Math.min(100,value*100))+'%';
+   }
+  }
+ }
+ if(el.id==='comparison'){comparison=el.value;render();return;} if(el.id==='photo-picker'&&el.files[0]){const f=el.files[0];if(!['image/png','image/jpeg','image/webp'].includes(f.type)||!f.size||f.size>5*1024*1024){error='请选择不超过 5 MB 的 JPG、PNG 或 WebP 图片。';el.value='';render();return;} clearAI();if(el.dataset.target==='photo'){if(photoFile)URL.revokeObjectURL(photo);photoFile=f;photo=URL.createObjectURL(f);delete form.photoRegion;}else{if(referenceFile)URL.revokeObjectURL(reference);referenceFile=f;reference=URL.createObjectURL(f);form.referenceTags=[];}error='';el.value='';render();}
+ if(el.dataset.fixed!==undefined){const i=+el.dataset.fixed;form.items[i].fixed=el.checked;clearAI();resetSelectionProgress();render();document.querySelectorAll('.object')[i].open=true;}
+ if(el.dataset.check!==undefined){
+  const i=+el.dataset.check;
+  el.checked?marked.add(i):marked.delete(i);
+  saved=false;error='';render();
+  document.querySelector('[data-check="'+i+'"]')?.focus({preventScroll:true});
+ }
+});
+render();
+</script></body></html>
+
+
+
+

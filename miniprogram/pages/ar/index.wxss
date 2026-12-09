@@ -1,0 +1,10 @@
+.viewfinder { background: #2a241e; }
+.controls { position: relative; padding: 32rpx 40rpx calc(32rpx + env(safe-area-inset-bottom)); background: var(--paper); }
+.viewfinder + .controls { margin-top: -12rpx; border-radius: 32rpx 32rpx 0 0; }
+.name { font-weight: 700; font-size: 40rpx; line-height: 56rpx; }
+.sizes, .status { margin-top: 10rpx; color: var(--muted); font-weight: 600; line-height: 1.5; }
+.sizes { font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.actions button { flex: 1; min-height: 88rpx; box-sizing: border-box; text-align: center; border: 1px solid var(--line); border-radius: 999rpx; padding: 20rpx 16rpx; }
+.actions .reset { background: var(--signal); border-color: var(--signal); font-weight: 700; }
+
