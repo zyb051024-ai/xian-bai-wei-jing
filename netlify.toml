@@ -1,0 +1,18 @@
+[build]
+  command = "test -s photo-trial/index.html"
+  publish = "photo-trial"
+
+[[redirects]]
+  from = "/prototype"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/prototype/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/prototype/*"
+  to = "/:splat"
+  status = 200
