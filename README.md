@@ -2,6 +2,8 @@
 
 输入桌面角落或床边净空，试摆收纳物件，检查尺寸和开门冲突，再生成改造清单。
 
+**[实景试摆版 · GitHub Pages](https://zyb051024-ai.github.io/xian-bai-wei-jing/photo-trial/)**：上传照片并标记桌面四角，在同一张照片里查看按方案摆放的物品。
+
 [新版原型 · Netlify](https://xian-bai-wei-jing.netlify.app/prototype/) · [新版原型 · GitHub Pages](https://zyb051024-ai.github.io/xian-bai-wei-jing/prototype/) · [V4 在线版](https://xian-bai-wei-jing.netlify.app/) · [V4 A3 展板](https://xian-bai-wei-jing.netlify.app/?board=all)
 
 ## 仓库内容
