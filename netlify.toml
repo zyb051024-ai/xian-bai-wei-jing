@@ -16,3 +16,13 @@
   from = "/prototype/*"
   to = "/:splat"
   status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/prototype/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
